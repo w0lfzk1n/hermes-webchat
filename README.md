@@ -95,16 +95,16 @@ every core change that touched the plugin live in
 
 ## Compatibility
 
-Tested against each Hermes release with the plugin's own smoke suite (131 checks,
+Tested against each Hermes release with the plugin's own smoke suite (132 checks,
 run against the tagged core checkout):
 
 | Hermes Agent | Result with plugin 0.5.1 |
 |---|---|
-| **v1.0.4** (current) | Verified — smoke 131/131 |
-| v1.0.3 | Verified — smoke 131/131 |
-| v1.0.2 | Verified — smoke 131/131 |
-| v1.0.1 | Verified — smoke 131/131 |
-| v1.0.0 | Verified — smoke 131/131 |
+| **v1.0.4** (current) | Verified — smoke 132/132 |
+| v1.0.3 | Verified — smoke 132/132 |
+| v1.0.2 | Verified — smoke 132/132 |
+| v1.0.1 | Verified — smoke 132/132 |
+| v1.0.0 | Verified — smoke 132/132 |
 | v0.23.x and older | Not supported — the approval API moved in v1.0.0; use an older plugin revision |
 
 Every core change handled by the adapter is recorded in

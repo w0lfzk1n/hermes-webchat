@@ -781,7 +781,9 @@ async def standalone_send(pconfig: Any, chat_id: str, message: str, *, thread_id
         data_dir = _hermes_home() / "webchat"
         chats, transcripts, media = ChatStore(data_dir), TranscriptStore(data_dir), MediaStore(data_dir)
         chats.ensure(chat)
-        transcripts.append(chat, "assistant", text, message_id=message_id)
+        if text or not media_files:
+            # a media-only send must not leave an empty assistant bubble
+            transcripts.append(chat, "assistant", text, message_id=message_id)
         for path in (media_files or []):
             try:
                 p = Path(str(path))

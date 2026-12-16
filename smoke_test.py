@@ -650,6 +650,13 @@ async def main() -> int:
               (_CS(tmp / "webchat").get(chat["id"]) or {}).get("updated", 0) >= chat["created"])
         check("standalone sender refuses an empty chat",
               "error" in (await adapter_mod.standalone_send(None, "", "x")))
+        mres = await adapter_mod.standalone_send(None, chat["id"], "", media_files=[str(out_png)])
+        mrows = _TS(tmp / "webchat").read(chat["id"])
+        check("standalone media-only send skips the empty text row",
+              bool(mres.get("success"))
+              and not any(r.get("role") == "assistant" and not r.get("text") for r in mrows)
+              and sum(1 for r in mrows if r.get("role") == "media" and r.get("direction") == "out") == 4,
+              str(mres))
 
         # ── self-update logic (temp git remote; never touches the real checkout) ──
         wmod = sys.modules.get("webchat_plugin.webapp")
