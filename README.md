@@ -292,6 +292,11 @@ hermes send -t webchat:<chat-id> "watcher: job finished"
 `main` is the released line — the in-app **Update** button follows it. `dev` is the
 integration branch for testing changes before they land on `main`.
 
+Releases are cut in batches, not per commit: changes accumulate on `dev`, are verified
+with `scripts/smoke.sh` plus the behaviour they touch, and only then is a release made —
+`dev` fast-forwarded into `main`, `plugin.yaml` and `CHANGELOG.md` bumped, and a `vX.Y.Z`
+tag pushed (the release workflow publishes the GitHub release from the changelog).
+
 ```bash
 scripts/smoke.sh          # or: python smoke_test.py        (no gateway needed)
 scripts/e2e.sh            # or: python e2e_live_test.py [url] [password]  (needs a live gateway)
