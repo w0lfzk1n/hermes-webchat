@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2 — 2026-12-16
+
+- The served page cache is keyed on `plugin.yaml`'s mtime as well as `ui/index.html`'s,
+  so the header version refreshes after a release bump even when the HTML was not
+  touched.
+
 ## 0.5.1 — 2026-12-16
 
 Documentation and release tooling — no runtime behaviour change.

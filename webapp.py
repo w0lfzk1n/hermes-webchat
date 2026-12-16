@@ -291,7 +291,13 @@ class WebApp:
         path = self.ui_dir / "index.html"
         try:
             mtime = path.stat().st_mtime
-            if self._index is None or mtime != self._index_mtime:
+            # Key the cache on the manifest too: a release bump changes plugin.yaml
+            # without touching the HTML, and the header must not keep the old version.
+            try:
+                key = (mtime, (_PLUGIN_DIR / "plugin.yaml").stat().st_mtime)
+            except OSError:
+                key = (mtime, 0.0)
+            if self._index is None or key != self._index_mtime:
                 raw = path.read_text(encoding="utf-8")
                 # The header always shows the running plugin version, linked to the repo;
                 # substituted server-side so it is right even before any API call (and
@@ -299,7 +305,7 @@ class WebApp:
                 raw = (raw.replace("{{VERSION}}", _plugin_version())
                           .replace("{{REPO_URL}}", REPO_URL))
                 self._index = raw
-                self._index_mtime = mtime
+                self._index_mtime = key
             return self._index
         except OSError:
             logger.error("webchat: UI file missing at %s", path)
