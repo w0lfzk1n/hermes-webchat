@@ -1,7 +1,7 @@
 name: webchat
 label: Hermes Web Chat
 kind: platform
-version: 0.5.2
+version: 0.5.3
 description: >
   Self-hosted web frontend for Hermes. A plugin platform adapter that serves its
   own login-protected HTTP/WebSocket UI on a dedicated port, so Hermes can be

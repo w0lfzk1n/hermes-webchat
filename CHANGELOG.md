@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.3 — 2026-12-16
+
+- `/restart` now asks for confirmation when typed into the composer, not only when
+  clicked in the command panel (both share one guard).
+
 ## 0.5.2 — 2026-12-16
 
 - The served page cache is keyed on `plugin.yaml`'s mtime as well as `ui/index.html`'s,

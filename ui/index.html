@@ -1014,10 +1014,16 @@ async function newChat(){
     renderAll(); renderChats(); $("text").focus();
   } catch(e){}
 }
+function confirmRestart(){
+  return window.confirm("Restart the Hermes gateway now?\n\nThe webapp reconnects once it is back.");
+}
 async function send(){
   const el = $("text");
   const text = el.value.trim();
   if (!text && !S.staged.length) return;
+  /* same guard as the command panel: a typed /restart must not restart the gateway
+     on a single Enter press */
+  if (/^\/restart(\s|$)/i.test(text) && !confirmRestart()) return;
   if (!S.chatId) await newChat();
   if (!S.chatId) return;
   if (S.staged.length){
@@ -1182,8 +1188,7 @@ function pickCommand(c){
     el.dispatchEvent(new Event("input"));
     return;
   }
-  if (c.name === "restart" &&
-      !window.confirm("Restart the Hermes gateway now?\n\nThe webapp reconnects once it is back.")) return;
+  if (c.name === "restart" && !confirmRestart()) return;
   runSlash(base);
 }
 
