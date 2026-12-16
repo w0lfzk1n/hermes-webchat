@@ -17,6 +17,38 @@ browser  ──HTTP/WS──►  webchat platform adapter (aiohttp, inside herme
                             └── send() / edit_message() / approvals / clarify / media
 ```
 
+## Table of Contents
+
+- [Disclaimer](#disclaimer)
+- [Features](#features)
+- [Requirements](#requirements)
+- [Install](#install)
+- [Configuration](#configuration)
+- [Using the UI](#using-the-ui)
+- [Self-update](#self-update)
+- [Proactive delivery](#proactive-delivery)
+- [Security](#security)
+- [Development](#development)
+- [Documentation](#documentation)
+- [License](#license)
+
+## Disclaimer
+
+Hermes Agent ships its own web interface — I know that, and this is not it. I built this
+webchat because I wanted a **dedicated, self-contained web frontend** for Hermes that I
+control end to end: one page, its own login and chat history, a command panel and a
+built-in update flow, packaged as a platform plugin instead of a separate client.
+
+- **Not affiliated with Hermes.** This is an independent community project. It is not
+  part of, endorsed by, or connected to the Hermes Agent project or its authors.
+- **Tracks Hermes releases.** Core updates are followed shortly after release: when a
+  change touches an interface this plugin relies on, the adapter is patched and a new
+  version published. The last verified core version is stated under
+  [Requirements](#requirements), and every compatibility change is recorded in
+  [docs/compatibility.md](docs/compatibility.md).
+- **Always free.** MIT licensed — free to use, modify and share, with no paid tier or
+  account. See [LICENSE](LICENSE).
+
 ## Features
 
 - **One page, zero dependencies** — the whole UI is a single `ui/index.html` (vanilla JS,
@@ -236,6 +268,9 @@ hermes send -t webchat:<chat-id> "watcher: job finished"
 
 ## Development
 
+`main` is the released line — the in-app **Update** button follows it. `dev` is the
+integration branch for testing changes before they land on `main`.
+
 ```bash
 scripts/smoke.sh          # or: python smoke_test.py        (no gateway needed)
 scripts/e2e.sh            # or: python e2e_live_test.py [url] [password]  (needs a live gateway)
@@ -268,6 +303,15 @@ scripts/e2e.sh            # or: python e2e_live_test.py [url] [password]  (needs
 | `smoke_test.py`, `e2e_live_test.py` | test suites |
 | `scripts/` | `install.sh`, `smoke.sh`, `e2e.sh` |
 | `docs/` | [architecture](docs/architecture.md), [compatibility](docs/compatibility.md), [troubleshooting](docs/troubleshooting.md) |
+
+## Documentation
+
+- [docs/architecture.md](docs/architecture.md) — modules, gateway hooks, WebSocket frames,
+  HTTP API, on-disk layout
+- [docs/compatibility.md](docs/compatibility.md) — core seams used and every Hermes
+  update that required an adapter change
+- [docs/troubleshooting.md](docs/troubleshooting.md) — login, proxy/405, streaming,
+  approvals, update, port conflicts
 
 ## License
 
