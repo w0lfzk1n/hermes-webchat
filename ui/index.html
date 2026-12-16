@@ -177,11 +177,13 @@
   .done{color:var(--dim);font-size:12px;margin-top:8px}
 
   #compose{border-top:1px solid var(--line);padding:12px 16px 16px;background:#061a17}
-  #composer{max-width:var(--col);margin:0 auto;display:flex;gap:9px;align-items:flex-end}
-  #text{flex:1;min-height:46px;max-height:220px;resize:none;padding:12px 13px;background:var(--code);
+  #composer{max-width:var(--col);margin:0 auto;display:flex;flex-direction:column;gap:8px}
+  #text{width:100%;min-height:46px;max-height:220px;resize:none;padding:12px 13px;background:var(--code);
     border:1px solid var(--line);border-radius:11px;outline:none}
   #text:focus{border-color:var(--accent2)}
-  .tools{display:flex;flex-direction:column;gap:7px}
+  /* one toolbar row under the box: attach + steer on the left, Send on the right */
+  .tools{display:flex;align-items:center;gap:8px}
+  .tools #send{margin-left:auto}
   .hint{max-width:var(--col);margin:7px auto 0;color:var(--dim);font-size:11px}
 
   /* ── modal ── */
@@ -279,9 +281,9 @@
       <div id="composer">
         <textarea id="text" rows="1" placeholder="Message Hermes…  (Enter to send, Shift+Enter for newline)"></textarea>
         <div class="tools">
-          <button class="btn primary" id="send">Send</button>
-          <button class="btn" id="pick" title="Attach images or files">📎</button>
+          <button class="btn" id="pick" title="Attach images or files" aria-label="Attach files">📎</button>
           <button class="btn" id="steer" title="Inject guidance into the running turn (/steer)">Steer</button>
+          <button class="btn primary" id="send">Send</button>
         </div>
       </div>
       <input type="file" id="file" multiple class="hidden" />
