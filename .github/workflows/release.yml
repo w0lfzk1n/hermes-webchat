@@ -1,0 +1,32 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          python3 - <<'PY'
+          import os, re
+          tag = os.environ["GITHUB_REF_NAME"]
+          ver = tag.lstrip("v")
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(rf"^## {re.escape(ver)}\b[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+          notes = m.group(1).strip() if m else "See CHANGELOG.md."
+          header = "Hermes Web Chat " + tag + "\n\n"
+          footer = ("\n\n---\nInstall: `hermes plugins install w0lfzk1n/hermes-webchat --enable`\n"
+                    "or update from the web UI (header Update button).")
+          open("release-notes.md", "w", encoding="utf-8").write(header + notes + footer)
+          PY
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "v${GITHUB_REF_NAME#v}" --notes-file release-notes.md --verify-tag

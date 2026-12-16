@@ -22,6 +22,7 @@ browser  ──HTTP/WS──►  webchat platform adapter (aiohttp, inside herme
 - [Disclaimer](#disclaimer)
 - [Features](#features)
 - [Requirements](#requirements)
+- [Compatibility](#compatibility)
 - [Install](#install)
 - [Configuration](#configuration)
 - [Using the UI](#using-the-ui)
@@ -31,6 +32,7 @@ browser  ──HTTP/WS──►  webchat platform adapter (aiohttp, inside herme
 - [Development](#development)
 - [Documentation](#documentation)
 - [License](#license)
+- [Contributing](#contributing)
 
 ## Disclaimer
 
@@ -89,6 +91,24 @@ built-in update flow, packaged as a platform plugin instead of a separate client
 Verified against Hermes **v1.0.4** (`3158e0779ad`, 2026-12-16). Compatibility notes for
 every core change that touched the plugin live in
 [docs/compatibility.md](docs/compatibility.md).
+
+## Compatibility
+
+Tested against each Hermes release with the plugin's own smoke suite (130 checks,
+run against the tagged core checkout):
+
+| Hermes Agent | Result with plugin 0.5.0 |
+|---|---|
+| **v1.0.4** (current) | Verified — smoke 130/130 |
+| v1.0.3 | Verified — smoke 130/130 |
+| v1.0.2 | Verified — smoke 130/130 |
+| v1.0.1 | Verified — smoke 130/130 |
+| v1.0.0 | Verified — smoke 130/130 |
+| v0.23.x and older | Not supported — the approval API moved in v1.0.0; use an older plugin revision |
+
+Every core change handled by the adapter is recorded in
+[docs/compatibility.md](docs/compatibility.md). When a new Hermes release lands the
+plugin is re-tested and patched shortly after, with a new plugin release if anything moved.
 
 ## Install
 
@@ -316,3 +336,15 @@ scripts/e2e.sh            # or: python e2e_live_test.py [url] [password]  (needs
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Contributing
+
+Contributions are open — improvements, fixes and bug reports are all welcome.
+
+- **Bug report / feature idea** — open an
+  [issue](https://github.com/w0lfzk1n/hermes-webchat/issues) and include the Hermes Agent
+  version, the plugin version, what you did and what you saw (logs help).
+- **Code or docs** — open a
+  [pull request](https://github.com/w0lfzk1n/hermes-webchat/pulls) against the `dev`
+  branch (reference the issue if there is one). Keep `scripts/smoke.sh` green.
+- Don't open public issues for security problems — see [SECURITY.md](SECURITY.md).
