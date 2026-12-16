@@ -1,0 +1,19 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python sources
+        run: python -m py_compile __init__.py adapter.py auth.py store.py webapp.py reset-password.py smoke_test.py e2e_live_test.py tools/make_icon.py
+      - name: Check shell scripts
+        run: for f in scripts/*.sh; do bash -n "$f"; done

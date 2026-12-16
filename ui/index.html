@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Hermes</title>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#05100f" />
+<style>
+  :root{
+    --bg:#05100f; --bg2:#08201d; --panel:#0b2a26; --panel2:#0e332e; --line:#14453c;
+    --txt:#dcf5ec; --dim:#7fae9f; --accent:#2ee6a8; --accent2:#19b98a;
+    --warn:#ffd166; --danger:#ff6b6b; --user:#123f37; --code:#041412;
+    --col:1200px; --bubmax:1000px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    color:var(--txt);font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  button{font:inherit;color:inherit;cursor:pointer}
+  input,textarea{font:inherit;color:inherit}
+  a{color:var(--accent)}
+  .hidden{display:none!important}
+
+  /* ── login ── */
+  #login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px}
+  #login .card{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:26px;box-shadow:0 20px 60px #0008}
+  #login h1{margin:0 0 4px;font-size:20px;letter-spacing:.5px}
+  #login p.sub{margin:0 0 20px;color:var(--dim);font-size:13px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
+  .field input{width:100%;padding:11px 12px;background:var(--code);border:1px solid var(--line);
+    border-radius:9px;outline:none}
+  .field input:focus{border-color:var(--accent2)}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:9px;
+    background:var(--panel2);border:1px solid var(--line)}
+  .btn:hover{border-color:var(--accent2)}
+  .btn.primary{background:var(--accent2);border-color:var(--accent2);color:#04140f;font-weight:600}
+  .btn.primary:hover{background:var(--accent)}
+  .btn.danger{color:var(--danger)}
+  .btn.wide{width:100%;justify-content:center}
+  .err{color:var(--danger);font-size:13px;min-height:18px;margin-top:10px}
+
+  /* ── shell ── */
+  #shell{display:flex;height:100%;min-height:100dvh}
+  #side{width:250px;flex:0 0 250px;background:var(--panel);border-right:1px solid var(--line);
+    display:flex;flex-direction:column;min-height:0}
+  #side .top{padding:14px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  #side .brand{font-weight:700;letter-spacing:.4px;color:var(--accent);flex:1}
+  #side .list{flex:1;overflow:auto;padding:8px}
+  .chatitem{padding:9px 10px;border-radius:9px;margin-bottom:3px;display:flex;gap:8px;align-items:center;
+    border:1px solid transparent;font-size:14px}
+  .chatitem:hover{background:var(--panel2)}
+  .chatitem.active{background:var(--panel2);border-color:var(--accent2)}
+  .chatitem .t{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .chatitem .x{opacity:0;color:var(--dim);font-size:15px;padding:0 3px}
+  .chatitem:hover .x{opacity:.8}
+  .chatitem .ed{opacity:0;color:var(--dim);font-size:12.5px;padding:0 2px}
+  .chatitem:hover .ed{opacity:.75}
+  .chatitem .ed:hover{color:var(--accent)}
+  input.rename{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--accent2);
+    border-radius:6px;color:inherit;padding:2px 6px;outline:none}
+  #side .foot{padding:10px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  .who{flex:1;font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  #main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+  #top{padding:11px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+  #top .title{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:text}
+  #top .title:hover{color:var(--accent)}
+  .status{font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--accent);background:#07211e;
+    border:1px dashed var(--line);border-radius:8px;padding:3px 8px;max-width:52%;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bub.toolchip{background:#07211e;border-style:dashed;color:var(--accent);font-size:13px;
+    font-family:ui-monospace,Menlo,monospace}
+  .toolblob{background:#07211e;border:1px solid var(--line);border-radius:10px;
+    padding:7px 10px;font:12.5px/1.6 ui-monospace,Menlo,monospace;color:var(--dim);
+    max-width:min(var(--bubmax),94%);min-width:0}
+  .toolblob .tkind{color:var(--accent);font-size:10.5px;font-weight:700;letter-spacing:.09em;
+    text-transform:uppercase;margin-bottom:4px}
+  .toolblob .tkind .ts{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:400;
+    letter-spacing:0;text-transform:none;opacity:.78;margin-left:8px}
+  .toolblob .tline{white-space:pre-wrap;word-break:break-word;padding-left:11px;position:relative}
+  .toolblob .tline::before{content:"\00b7";position:absolute;left:0;color:var(--accent)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--danger)}
+  .dot.on{background:var(--accent)}
+  #menu{display:none}
+
+  #log{flex:1;overflow:auto;padding:18px 16px 8px;min-height:0}
+  .row{max-width:var(--col);margin:0 auto 14px;display:flex}
+  .row.user{justify-content:flex-end}
+  .bub{border-radius:12px;padding:11px 14px;border:1px solid var(--line);background:var(--panel);
+    max-width:min(var(--bubmax),94%);overflow-wrap:anywhere}
+  .row.user .bub{background:var(--user);border-color:#1b5c4e}
+  .meta{font-size:11px;color:var(--dim);margin-bottom:5px;text-transform:uppercase;letter-spacing:.6px}
+  .meta .ts{text-transform:none;letter-spacing:0;font-family:ui-monospace,Menlo,monospace;
+    font-size:10.5px;opacity:.78;margin-left:7px}
+
+  /* ── markdown typography inside bubbles ── */
+  .bub div > :last-child{margin-bottom:0}
+  .bub p{margin:0 0 10px}
+  .bub h1,.bub h2,.bub h3,.bub h4,.bub h5,.bub h6{margin:14px 0 8px;line-height:1.3;font-weight:700}
+  .bub h1{font-size:1.35em}
+  .bub h2{font-size:1.2em}
+  .bub h3{font-size:1.08em}
+  .bub h4,.bub h5,.bub h6{font-size:1em;color:var(--accent)}
+  .bub ul,.bub ol{margin:0 0 10px;padding-left:22px}
+  .bub li{margin:0 0 3px}
+  .bub code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .bub pre{background:var(--code);border:1px solid var(--line);border-radius:9px;
+    padding:10px 12px;margin:0 0 10px;overflow-x:auto;max-width:100%}
+  .bub pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.6;display:block}
+  .bub blockquote{margin:0 0 10px;padding:0 0 0 10px;border-left:2px solid var(--line);color:var(--dim)}
+  .bub hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+  .bub table{border-collapse:collapse;display:block;width:max-content;max-width:100%;
+    overflow-x:auto;margin:0 0 10px;font-size:13.5px}
+  .bub th,.bub td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  .bub th{background:var(--code);color:var(--accent);font-weight:600;white-space:nowrap}
+  .bub tbody tr:nth-child(even) td{background:#0a211d}
+  .bub a{color:var(--accent);overflow-wrap:anywhere}
+
+  /* ── attachments ── */
+  .row.media.in{justify-content:flex-end}
+  .mediabox{border:1px solid var(--line);background:var(--panel);border-radius:12px;
+    padding:10px 12px;max-width:min(640px,94%);min-width:0}
+  .row.media.in .mediabox{background:var(--user);border-color:#1b5c4e}
+  .mediabox img{max-width:100%;max-height:420px;border-radius:8px;display:block;
+    cursor:zoom-in;background:var(--code)}
+  .mediabox .fname{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--dim);
+    margin-top:7px;word-break:break-all}
+  .mediabox .cap{margin-top:7px;font-size:14px}
+  #log.dropping{outline:2px dashed var(--accent);outline-offset:-10px}
+  .upchip{max-width:var(--col);margin:0 auto 8px;font:12.5px/1.5 ui-monospace,Menlo,monospace;
+    color:var(--warn)}
+
+  /* ── staged attachments (above the composer, sent with Send) ── */
+  #staged{max-width:var(--col);margin:0 auto 9px;display:flex;flex-wrap:wrap;gap:7px}
+  #staged.hidden{display:none}
+  .stage{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;
+    border:1px solid var(--line);background:var(--panel);border-radius:9px;
+    padding:5px 6px 5px 7px;font:12px/1.35 ui-monospace,Menlo,monospace;color:var(--dim)}
+  .stage img{width:28px;height:28px;object-fit:cover;border-radius:5px;background:var(--code);flex:none}
+  .stage .n{max-width:min(300px,45vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    color:var(--txt)}
+  .stage .s{color:var(--dim);white-space:nowrap}
+  .stage .x{border:0;background:none;color:var(--dim);cursor:pointer;font:600 14px/1 inherit;
+    padding:3px 6px;border-radius:6px;flex:none}
+  .stage .x:hover{color:var(--danger);background:#5c2a2a33}
+
+  .tool{max-width:var(--col);margin:0 auto 8px;border:1px solid var(--line);border-radius:10px;
+    background:#07211e;overflow:hidden}
+  .tool .head{padding:8px 12px;display:flex;gap:9px;align-items:center;cursor:pointer;font-size:13px}
+  .tool .head .n{color:var(--accent);font-weight:600}
+  .tool .head .p{color:var(--dim);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tool .body{padding:0 12px 10px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--dim);white-space:pre-wrap;overflow-wrap:anywhere}
+  .commentary{max-width:var(--col);margin:0 auto 10px;color:var(--warn);font-size:13px;
+    font-style:italic;padding-left:10px;border-left:2px solid var(--warn)}
+  .notice{max-width:var(--col);margin:0 auto 10px;color:var(--dim);font-size:13px}
+
+  .bub.progress{background:#07211e;border-style:dashed;color:var(--dim);font-size:13.5px;
+    font-family:ui-monospace,Menlo,monospace}
+  .row.progress{justify-content:flex-start}
+  .row.progress.settled .bub{opacity:.72}
+  .card{max-width:var(--col);margin:0 auto 14px;border:1px solid var(--accent2);border-radius:12px;
+    background:#08251f;padding:14px}
+  .card h3{margin:0 0 8px;font-size:14px;color:var(--accent)}
+  .card .cmd{font:12px/1.5 ui-monospace,Menlo,monospace;background:var(--code);border:1px solid var(--line);
+    border-radius:8px;padding:9px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:8px}
+  .card .why{font-size:13px;color:var(--dim);margin-bottom:10px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .btns .btn.primary{background:var(--accent2);color:#04140f}
+  .btns .btn.danger{border-color:#5c2a2a;color:var(--danger)}
+  .done{color:var(--dim);font-size:12px;margin-top:8px}
+
+  #compose{border-top:1px solid var(--line);padding:12px 16px 16px;background:#061a17}
+  #composer{max-width:var(--col);margin:0 auto;display:flex;gap:9px;align-items:flex-end}
+  #text{flex:1;min-height:46px;max-height:220px;resize:none;padding:12px 13px;background:var(--code);
+    border:1px solid var(--line);border-radius:11px;outline:none}
+  #text:focus{border-color:var(--accent2)}
+  .tools{display:flex;flex-direction:column;gap:7px}
+  .hint{max-width:var(--col);margin:7px auto 0;color:var(--dim);font-size:11px}
+
+  /* ── modal ── */
+  #modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px}
+  #modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;
+    width:100%;max-width:420px}
+
+  /* ── slash-command panel + update dialog ── */
+  #top .ver{font:11px/1 ui-monospace,Menlo,monospace;color:var(--dim);white-space:nowrap;
+    text-decoration:none;border-bottom:1px dotted var(--line)}
+  #top .ver:hover{color:var(--accent);border-bottom-color:var(--accent2)}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+    border:1px solid var(--accent2);background:#07211e;color:var(--accent);font-size:12.5px;cursor:pointer;white-space:nowrap}
+  .pill:hover{background:#0b3029}
+  #cmdpanel,#updmodal{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-start;
+    justify-content:center;padding:64px 16px 16px;z-index:20}
+  #cmdpanel .box,#updmodal .box{background:var(--panel);border:1px solid var(--accent2);border-radius:14px;
+    width:100%;max-width:620px;max-height:min(78vh,720px);display:flex;flex-direction:column;padding:16px;
+    box-shadow:0 20px 60px #0008}
+  .panelhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .panelhead h3{margin:0;font-size:15px;color:var(--accent);flex:1}
+  #cmdsearch{width:100%;padding:10px 12px;background:var(--code);border:1px solid var(--line);
+    border-radius:9px;outline:none;margin-bottom:10px}
+  #cmdsearch:focus{border-color:var(--accent2)}
+  #cmdlist{overflow:auto;flex:1;min-height:0}
+  .cmdgroup{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:12px 0 5px}
+  .cmdrow{display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-radius:8px;cursor:pointer}
+  .cmdrow:hover,.cmdrow.sel{background:var(--panel2)}
+  .cmdrow .cs{font:12.5px/1.4 ui-monospace,Menlo,monospace;color:var(--accent);white-space:nowrap}
+  .cmdrow .ca{color:var(--dim)}
+  .cmdrow .cd{color:var(--dim);font-size:12.5px;flex:1;text-align:right;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap}
+  #updbody{overflow:auto;font-size:13.5px;line-height:1.5}
+  #updbody p{margin:0 0 8px}
+  .ulog{font:12px/1.55 ui-monospace,Menlo,monospace;color:var(--dim);background:var(--code);
+    border:1px solid var(--line);border-radius:9px;padding:10px;margin:10px 0;max-height:220px;
+    overflow:auto;white-space:pre-wrap}
+  .note{color:var(--warn);font-size:13px;margin:10px 0 0}
+
+  @media (max-width:820px){
+    #side{position:fixed;z-index:5;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .18s}
+    #side.open{transform:none}
+    #menu{display:inline-flex}
+    .bub,.toolblob{max-width:94%}
+  }
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form class="card" id="loginform" autocomplete="on">
+    <h1>Hermes</h1>
+    <p class="sub">Sign in to continue your session.</p>
+    <div class="field">
+      <label for="u">User</label>
+      <input id="u" name="username" autocomplete="username" autocapitalize="off" required />
+    </div>
+    <div class="field">
+      <label for="p">Password</label>
+      <input id="p" name="password" type="password" autocomplete="current-password" required />
+    </div>
+    <button class="btn primary wide" type="submit">Sign in</button>
+    <div class="err" id="loginerr"></div>
+  </form>
+</div>
+
+<div id="shell" class="hidden">
+  <aside id="side">
+    <div class="top">
+      <span class="brand">Hermes</span>
+      <button class="btn" id="newchat" title="New chat">+ New</button>
+    </div>
+    <div class="list" id="chats"></div>
+    <div class="foot">
+      <span class="who" id="who"></span>
+      <button class="btn" id="pw" title="Change password">Password</button>
+      <button class="btn" id="out" title="Sign out">Sign out</button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="top">
+      <button class="btn" id="menu">☰</button>
+      <span class="dot" id="dot" title="disconnected"></span>
+      <span class="title" id="title">New chat</span>
+      <span id="status" class="status hidden"></span>
+      <a class="ver" id="ver" href="{{REPO_URL}}" target="_blank" rel="noopener" title="Source on GitHub">v{{VERSION}}</a>
+      <button class="pill hidden" id="updbtn" title="Update available">Update</button>
+      <button class="btn" id="cmds" title="Hermes slash commands">/ Commands</button>
+      <button class="btn" id="stopbtn" title="Stop the running turn (/stop)">Stop</button>
+    </div>
+    <div id="log"></div>
+    <div id="compose">
+      <div id="staged" class="hidden"></div>
+      <div id="composer">
+        <textarea id="text" rows="1" placeholder="Message Hermes…  (Enter to send, Shift+Enter for newline)"></textarea>
+        <div class="tools">
+          <button class="btn primary" id="send">Send</button>
+          <button class="btn" id="pick" title="Attach images or files">📎</button>
+          <button class="btn" id="steer" title="Inject guidance into the running turn (/steer)">Steer</button>
+        </div>
+      </div>
+      <input type="file" id="file" multiple class="hidden" />
+      <div class="hint">Attach with 📎, drag &amp; drop or paste — files wait above the box
+        and are sent with Send. /stop and /steer work mid-run; every slash command is in
+        <b>/ Commands</b>.</div>
+    </div>
+  </main>
+</div>
+
+<div id="modal" class="hidden">
+  <div class="box">
+    <h3 style="margin:0 0 12px;color:var(--accent)">Change password</h3>
+    <div class="field"><label>Current</label><input id="c1" type="password" autocomplete="current-password" /></div>
+    <div class="field"><label>New (min 8 chars)</label><input id="c2" type="password" autocomplete="new-password" /></div>
+    <div class="field"><label>Repeat new</label><input id="c3" type="password" autocomplete="new-password" /></div>
+    <div class="err" id="pwerr"></div>
+    <div class="btns" style="margin-top:12px">
+      <button class="btn primary" id="pwsave">Save</button>
+      <button class="btn" id="pwcancel">Cancel</button>
+    </div>
+    <div class="done">Other signed-in browsers are logged out. This one stays in.</div>
+  </div>
+</div>
+
+<div id="cmdpanel" class="hidden">
+  <div class="box">
+    <div class="panelhead">
+      <h3>Hermes commands</h3>
+      <button class="btn" id="cmdcancel">Close</button>
+    </div>
+    <input id="cmdsearch" placeholder="Filter commands…" autocomplete="off" spellcheck="false" />
+    <div id="cmdlist"></div>
+    <div class="hint" style="margin-top:8px;max-width:none">Click a command to run it. Commands that
+      need an argument are placed in the composer instead. Esc closes the panel.</div>
+  </div>
+</div>
+
+<div id="updmodal" class="hidden">
+  <div class="box">
+    <div class="panelhead">
+      <h3>Update webapp</h3>
+      <button class="btn" id="updcancel">Close</button>
+    </div>
+    <div id="updbody"></div>
+    <div class="btns" id="updacts" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const S = { chatId:null, chats:[], items:[], live:null, typing:false, ws:null, backoff:1000, wait:null, nodes:{}, apprSeen:new Set(), staged:[] };
+const $ = (id) => document.getElementById(id);
+
+/* The version link is filled server-side ({{VERSION}}, {{REPO_URL}}). A backend that
+   predates that substitution (e.g. right after editing the page but before a gateway
+   restart) leaves the tokens literal — blank them rather than show braces. */
+(function fixPlaceholders(){
+  const v = document.getElementById("ver");
+  if (!v) return;
+  if (v.textContent.indexOf("{{") >= 0) v.textContent = "";
+  if ((v.getAttribute("href") || "").indexOf("{{") >= 0)
+    v.setAttribute("href", "https://github.com/w0lfzk1n/hermes-webchat");
+})();
+
+/* ── tiny safe markdown ─────────────────────────────────────────────── */
+function esc(s){return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function md(src){
+  const blocks = [];
+  let t = esc(src).replace(/```(\w*)\n?([\s\S]*?)```/g, (m,lang,code) => {
+    blocks.push('<pre><code>' + code.replace(/\n$/,"") + '</code></pre>');
+    return "\u0000B" + (blocks.length-1) + "\u0000";
+  });
+  t = t.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+  t = t.replace(/^###### (.*)$/gm,"<h6>$1</h6>").replace(/^##### (.*)$/gm,"<h5>$1</h5>")
+       .replace(/^#### (.*)$/gm,"<h4>$1</h4>").replace(/^### (.*)$/gm,"<h3>$1</h3>")
+       .replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>");
+  t = t.replace(/^\s*(?:---|\*\*\*)\s*$/gm,"<hr/>");
+  t = t.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])\*([^*\n]+)\*/g,"$1<em>$2</em>");
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  t = t.replace(/^&gt; (.*)$/gm,"<blockquote>$1</blockquote>");
+  // lists
+  t = t.replace(/(?:^|\n)((?:[ \t]*[-*+] .*(?:\n|$))+)/g, (m,body) => {
+    const li = body.trimEnd().split("\n").map(l => "<li>" + l.replace(/^[ \t]*[-*+] /,"") + "</li>").join("");
+    return "\n<ul>" + li + "</ul>";
+  });
+  t = t.replace(/(?:^|\n)((?:[ \t]*\d+\. .*(?:\n|$))+)/g, (m,body) => {
+    const li = body.trimEnd().split("\n").map(l => "<li>" + l.replace(/^[ \t]*\d+\. /,"") + "</li>").join("");
+    return "\n<ol>" + li + "</ol>";
+  });
+  // tables
+  t = t.replace(/(?:^|\n)(\|.*\|\n\|[ :|-]+\|\n(?:\|.*\|\n?)+)/g, (m,tbl) => {
+    const rows = tbl.trim().split("\n");
+    const head = rows[0].split("|").slice(1,-1).map(c => "<th>" + c.trim() + "</th>").join("");
+    const body = rows.slice(2).map(r => "<tr>" + r.split("|").slice(1,-1).map(c => "<td>" + c.trim() + "</td>").join("") + "</tr>").join("");
+    return "\n<table><thead><tr>" + head + "</tr></thead><tbody>" + body + "</tbody></table>";
+  });
+  t = t.split(/\n{2,}/).map(p => /^\s*<(h\d|ul|ol|pre|table|blockquote|hr)/.test(p) ? p : "<p>" + p.replace(/\n/g,"<br/>") + "</p>").join("");
+  return t.replace(/\u0000B(\d+)\u0000/g, (m,i) => blocks[+i]);
+}
+
+/* ── transport ──────────────────────────────────────────────────────── */
+async function api(path, opts){
+  const r = await fetch(path, Object.assign({headers:{"Content-Type":"application/json"}}, opts||{}));
+  let body = {}; try { body = await r.json(); } catch(e){}
+  if (!r.ok) throw Object.assign(new Error(body.error || ("HTTP " + r.status)), {status:r.status, body});
+  return body;
+}
+
+function wsSend(obj){ if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify(obj)); }
+
+function connect(){
+  const proto = location.protocol === "https:" ? "wss:" : "ws:";
+  const ws = new WebSocket(proto + "//" + location.host + "/api/ws");
+  S.ws = ws;
+  ws.onopen = () => { S.backoff = 1000; setDot(true); };
+  ws.onclose = () => { setDot(false); retry(); };
+  ws.onerror = () => { try{ ws.close(); }catch(e){} };
+  ws.onmessage = (ev) => { try { onFrame(JSON.parse(ev.data)); } catch(e){} };
+}
+function retry(){
+  clearTimeout(S.wait);
+  S.wait = setTimeout(() => { if (S.me) connect(); }, S.backoff);
+  S.backoff = Math.min(S.backoff * 2, 15000);
+}
+function setDot(on){
+  const d = $("dot");
+  d.classList.toggle("on", !!on);
+  d.title = on ? "connected" : "disconnected — retrying";
+}
+
+/* ── rendering ──────────────────────────────────────────────────────── */
+function scroll(force){
+  const el = $("log");
+  const near = el.scrollHeight - el.scrollTop - el.clientHeight < 160;
+  if (force || near) el.scrollTop = el.scrollHeight;
+}
+function append(item){ S.items.push(item); renderItem(item); scroll(); }
+function renderAll(){
+  $("log").innerHTML = "";
+  S.nodes = {};
+  S.items.forEach(renderItem);
+  if (S.typing) showTyping();
+  scroll(true);
+}
+function fmtTs(ts){
+  /* yyyy.mm.dd HH:MM:SS, in the browser's own timezone. A missing timestamp
+     renders as nothing, never as "now" — a wrong time on history is worse
+     than no time at all. */
+  if (ts === undefined || ts === null || ts === "") return "";
+  const d = new Date(Number(ts) * 1000);
+  if (isNaN(d.getTime())) return "";
+  const p = (n) => String(n).padStart(2, "0");
+  return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " +
+         p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+}
+function metaLine(label, ts){
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent = label || "";
+  if (ts){
+    const s = document.createElement("span");
+    s.className = "ts"; s.textContent = fmtTs(ts);
+    meta.appendChild(s);
+  }
+  return meta;
+}
+function fmtSize(n){
+  const u = ["B", "KiB", "MiB", "GiB"]; let i = 0; let v = Number(n) || 0;
+  while (v >= 1024 && i < u.length - 1){ v /= 1024; i++; }
+  return (i ? v.toFixed(1) : v) + " " + u[i];
+}
+function bubble(role, text, cls, mid, label, ts){
+  const wrap = document.createElement("div");
+  wrap.className = "row " + role;
+  if (mid) { wrap.dataset.mid = mid; S.nodes[mid] = wrap; }
+  const b = document.createElement("div");
+  b.className = "bub " + (cls || "");
+  const meta = metaLine(label || (role === "user" ? "you" : "hermes"), ts);
+  const body = document.createElement("div");
+  body.innerHTML = md(text);
+  b.appendChild(meta); b.appendChild(body);
+  wrap.appendChild(b);
+  $("log").appendChild(wrap);
+}
+function toolWhat(phrase){
+  /* Gateway status phrases look like "is running df -h -x tmpfs…", "is using
+     terminal", "is reading config.yaml", "is searching the web for X". The
+     operator wants just WHAT was used: the command / tool / skill — not the
+     "is running" wording. */
+  let t = String(phrase || "").trim().replace(/^is\s+/i, "");
+  if (!t) return "";
+  const web = t.match(/^\w+ing\s+the\s+web\s+for\s+(.+)$/i);   // search → the query
+  if (web) return web[1].trim();
+  const using = t.match(/^using\s+(.+)$/i);                    // "using <tool>" → tool name
+  if (using) return using[1].trim();
+  const parts = t.split(/\s+/);                                // "<verb> <target>" → target
+  const rest = parts.slice(1).join(" ")
+    .replace(/^(code|skill|skills|files|the web for|at the image|the image)\s+/i, "")
+    .replace(/^[:\-–—·]\s*/, "")
+    .trim();
+  return rest || parts[0];
+}
+/* ── tool calls: grouped into one blob per kind ───────────────────────── */
+function toolKind(phrase){
+  /* The status phrase encodes the tool type through its verb: "is running",
+     "is browsing", "is reading skill", "is editing", "using <tool>", ... */
+  const t = String(phrase || "").trim().replace(/^is\s+/i, "");
+  const rules = [
+    [/skill/i,                       "skill"],
+    [/^running code/i,               "code"],
+    [/^running/i,                    "shell"],
+    [/^(browsing|clicking|typing)/i, "browser"],
+    [/^(writing|editing)/i,          "write"],
+    [/^searching files/i,            "files"],
+    [/^searching the web/i,          "web"],
+    [/^searching past sessions/i,    "sessions"],
+    [/^looking at/i,                 "vision"],
+    [/^reading/i,                    "read"],
+    [/^generating/i,                 "media"],
+    [/^delegating/i,                 "agents"],
+    [/^scheduling/i,                 "cron"],
+    [/^asking/i,                     "clarify"],
+    [/^updating memory/i,            "memory"],
+    [/^updating tasks/i,             "tasks"],
+  ];
+  for (const [re, k] of rules) if (re.test(t)) return k;
+  const u = t.match(/^using\s+([a-z0-9_]+)/i);
+  return u ? u[1] : "tool";
+}
+function appendToolLine(box, text){
+  const d = document.createElement("div"); d.className = "tline"; d.textContent = text;
+  box.appendChild(d);
+}
+function renderToolBlob(it){
+  const wrap = document.createElement("div"); wrap.className = "row tool";
+  const box = document.createElement("div"); box.className = "toolblob";
+  const kind = document.createElement("div"); kind.className = "tkind";
+  kind.textContent = "Tool \u00b7 " + it.kind;
+  if (it.ts){
+    const s = document.createElement("span"); s.className = "ts"; s.textContent = fmtTs(it.ts);
+    kind.appendChild(s);
+  }
+  const lines = document.createElement("div"); lines.className = "tlines";
+  box.appendChild(kind); box.appendChild(lines); wrap.appendChild(box);
+  $("log").appendChild(wrap);
+  it._node = lines;
+  (it.lines || []).forEach(l => appendToolLine(lines, l));
+  return wrap;
+}
+/* Live path: a same-kind call joins the open blob; a new kind opens one. */
+function addTool(text, ts){
+  const kind = toolKind(text), what = toolWhat(text);
+  const last = S.items[S.items.length - 1];
+  if (last && last.role === "tool" && !last.name && last.kind === kind && last._node){
+    last.lines.push(what); appendToolLine(last._node, what);
+    if (!last.ts) last.ts = ts;
+  } else {
+    const it = {role:"tool", kind, lines:[what], ts:ts};
+    S.items.push(it); renderItem(it);
+  }
+  scroll();
+}
+/* Load path: the same grouping applied to stored tool rows of a transcript. */
+function coalesceToolRows(items){
+  const out = [];
+  for (const src of items){
+    const it = Object.assign({}, src);
+    if (it.role === "tool" && !it.name){
+      const kind = toolKind(it.text), prev = out[out.length - 1];
+      if (prev && prev.role === "tool" && !prev.name && prev.kind === kind){
+        prev.lines.push(toolWhat(it.text)); continue;
+      }
+      out.push({role:"tool", kind, lines:[toolWhat(it.text)], ts:it.ts}); continue;
+    }
+    out.push(it);
+  }
+  return out;
+}
+function renderItem(it){
+  if (it.role === "user" || it.role === "assistant")
+    return bubble(it.role, it.text || "", it.role, it.message_id,
+                  it.role === "user" ? "you" : "hermes", it.ts);
+  if (it.role === "commentary"){
+    const d = document.createElement("div"); d.className = "commentary";
+    d.appendChild(metaLine("commentary", it.ts));
+    const t = document.createElement("span"); t.className = "ctext"; t.textContent = it.text || "";
+    d.appendChild(t);
+    if (it.message_id){ d.dataset.cid = it.message_id; S.nodes[it.message_id] = d; }
+    $("log").appendChild(d); return;
+  }
+  if (it.role === "tool"){
+    if (it.name) return renderTool(it);
+    return renderToolBlob(it);
+  }
+  if (it.role === "approval") return renderApproval(it);
+  if (it.role === "clarify") return renderClarify(it);
+  if (it.role === "slash_confirm") return renderSlashConfirm(it);
+  if (it.role === "media") return renderMedia(it);
+  if (it.role === "notice"){
+    const d = document.createElement("div"); d.className = "notice";
+    d.appendChild(metaLine("hermes", it.ts));
+    const t = document.createElement("span"); t.innerHTML = md(it.text || "");
+    d.appendChild(t);
+    $("log").appendChild(d); return;
+  }
+}
+function renderTool(it){
+  const box = document.createElement("div"); box.className = "tool";
+  const head = document.createElement("div"); head.className = "head";
+  const n = document.createElement("span"); n.className = "n"; n.textContent = it.name;
+  const p = document.createElement("span"); p.className = "p"; p.textContent = it.preview || "";
+  head.appendChild(n); head.appendChild(p);
+  if (it.ts){
+    const s = document.createElement("span"); s.className = "ts"; s.textContent = fmtTs(it.ts);
+    head.appendChild(s);
+  }
+  const body = document.createElement("div"); body.className = "body";
+  body.textContent = JSON.stringify(it.args || {}, null, 2);
+  body.classList.add("hidden");
+  head.onclick = () => body.classList.toggle("hidden");
+  box.appendChild(head); box.appendChild(body);
+  $("log").appendChild(box);
+}
+/* An approval card is live only once: hello is replayed on every reconnect, so a card
+   already on screen — or already answered — must never be appended a second time. */
+function showApproval(f){
+  const rid = f.request_id || "";
+  if (rid && S.apprSeen.has(rid)) return;
+  if (rid) S.apprSeen.add(rid);
+  renderApproval(f);
+}
+/* Retire a card when the gateway ends the wait without a button press (timeout,
+   answered on another surface, interrupt): disable its buttons and say why. */
+function retireApproval(f){
+  const rid = f.request_id || "";
+  if (rid) S.apprSeen.add(rid);
+  const box = rid ? $("log").querySelector('.card[data-rid="' + CSS.escape(rid) + '"]') : null;
+  if (!box) return;
+  const btns = box.querySelector(".btns");
+  if (!btns || !btns.querySelector("button:not([disabled])")) return;
+  done(btns, f.expired ? "Expired — no longer pending" : "Answered: " + (f.choice || ""));
+}
+function renderApproval(it){
+  const box = document.createElement("div"); box.className = "card";
+  if (it.request_id) box.dataset.rid = it.request_id;
+  const h = document.createElement("h3"); h.textContent = "Approval required"; box.appendChild(h);
+  box.appendChild(metaLine("approval", it.ts));
+  if (it.command){
+    const c = document.createElement("div"); c.className = "cmd"; c.textContent = it.command; box.appendChild(c);
+  }
+  if (it.description){
+    const w = document.createElement("div"); w.className = "why"; w.textContent = it.description; box.appendChild(w);
+  }
+  const btns = document.createElement("div"); btns.className = "btns";
+  (it.actions || []).forEach(a => {
+    const b = document.createElement("button");
+    b.className = "btn " + (a.style || ""); b.textContent = a.label;
+    b.onclick = () => {
+      wsSend({type:"approve", session_key: it.session_key, request_id: it.request_id || "", choice:a.choice});
+      done(btns, "Sent: " + a.label);
+    };
+    btns.appendChild(b);
+  });
+  box.appendChild(btns);
+  $("log").appendChild(box);
+  scroll();
+}
+function renderClarify(it){
+  const box = document.createElement("div"); box.className = "card";
+  const h = document.createElement("h3"); h.textContent = "Question"; box.appendChild(h);
+  box.appendChild(metaLine("question", it.ts));
+  const q = document.createElement("div"); q.className = "why"; q.textContent = it.question || ""; box.appendChild(q);
+  const btns = document.createElement("div"); btns.className = "btns";
+  (it.choices || []).forEach((c, i) => {
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = c;
+    b.onclick = () => { wsSend({type:"clarify", clarify_id:it.clarify_id, response:c}); done(btns, "Answered: " + c); };
+    btns.appendChild(b);
+  });
+  if (it.choices && it.choices.length){
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Other…";
+    b.onclick = () => { const v = prompt("Your answer:"); if (v){ wsSend({type:"clarify", clarify_id:it.clarify_id, response:v}); done(btns, "Answered: " + v); } };
+    btns.appendChild(b);
+  }
+  box.appendChild(btns);
+  if (it.multi_select){
+    const d = document.createElement("div"); d.className = "done"; d.textContent = "Multiple selections allowed.";
+    box.appendChild(d);
+  }
+  $("log").appendChild(box);
+  scroll();
+}
+function renderSlashConfirm(it){
+  const box = document.createElement("div"); box.className = "card";
+  const h = document.createElement("h3"); h.textContent = it.title || "Confirm command"; box.appendChild(h);
+  box.appendChild(metaLine("confirm", it.ts));
+  const m = document.createElement("div"); m.className = "why"; m.textContent = it.message || ""; box.appendChild(m);
+  const btns = document.createElement("div"); btns.className = "btns";
+  [["Approve once","once","primary"],["Always approve","always",""],["Cancel","cancel","danger"]].forEach(([label,choice,style]) => {
+    const b = document.createElement("button"); b.className = "btn " + style; b.textContent = label;
+    b.onclick = () => { wsSend({type:"slash_confirm", session_key:it.session_key, confirm_id:it.confirm_id, choice:choice}); done(btns, "Sent: " + label); };
+    btns.appendChild(b);
+  });
+  box.appendChild(btns);
+  $("log").appendChild(box);
+  scroll();
+}
+function mediaSrc(it){
+  /* Attachments live server-side and are fetched by id, so a reloaded chat and a
+     freshly-arrived frame render through exactly the same path. Inline data is
+     still honoured for older transcripts. */
+  if (it.data) return "data:" + (it.mime || "application/octet-stream") + ";base64," + it.data;
+  return it.id ? ("/api/media/" + encodeURIComponent(it.id)) : null;
+}
+function renderMedia(it){
+  const wrap = document.createElement("div");
+  wrap.className = "row media " + (it.dir === "in" ? "in" : "out");
+  const box = document.createElement("div"); box.className = "mediabox";
+  box.appendChild(metaLine(it.dir === "in" ? "you" : "hermes", it.ts));
+  const mime = it.mime || "";
+  const src = mediaSrc(it);
+  if (src && mime.startsWith("image/")){
+    const img = document.createElement("img");
+    img.src = src; img.alt = it.name || "image"; img.loading = "lazy";
+    img.onclick = () => window.open(src, "_blank", "noopener");
+    box.appendChild(img);
+  }
+  const fn = document.createElement("div"); fn.className = "fname";
+  if (src){
+    const a = document.createElement("a");
+    a.href = src; a.download = it.name || "file"; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = (mime.startsWith("image/") ? "open / download " : "download ") + (it.name || "file");
+    fn.appendChild(a);
+  } else {
+    fn.textContent = it.name || "file";
+  }
+  if (it.size) fn.appendChild(document.createTextNode("  ·  " + fmtSize(it.size)));
+  if (it.mime) fn.appendChild(document.createTextNode("  ·  " + it.mime));
+  box.appendChild(fn);
+  if (it.caption){
+    const c = document.createElement("div"); c.className = "cap"; c.innerHTML = md(it.caption);
+    box.appendChild(c);
+  }
+  wrap.appendChild(box);
+  $("log").appendChild(wrap);
+  scroll();
+}
+function normMedia(f, dir){
+  /* One shape for both directions, so history rows and live frames render alike. */
+  const m = f.media || {};
+  return {role:"media", id:m.id || f.media_id || null,
+          name:m.name || f.name || "file", mime:m.mime || f.mime || "",
+          size:m.size || f.size || 0,
+          caption:(f.caption !== undefined ? f.caption : (f.text || "")),
+          data:f.data || null, ts:f.ts, dir:dir};
+}
+function rowToItem(m){
+  if (m.role === "media")
+    return {role:"media", id:m.media_id || null, name:m.name || "file", mime:m.mime || "",
+            size:m.size || 0, caption:m.text || "", ts:m.ts, dir:m.direction || "out"};
+  // Approvals persisted before cards were retired properly come back as clickable cards
+  // with dead buttons on every load; render them as the log entries they are.
+  if (m.role === "approval"){
+    const t = String(m.text || "");
+    return {role:"notice", ts:m.ts,
+            text: t.includes("_(approval request — logged)_") ? t : t + "\n\n_(approval request — logged)_"};
+  }
+  return Object.assign({role:m.role}, m);
+}
+function setStatus(t){
+  const el = $("status");
+  if (t){ el.textContent = t; el.classList.remove("hidden"); }
+  else { el.textContent = ""; el.classList.add("hidden"); }
+}
+function dropLive(){ if (S.live && S.live.parentNode) S.live.remove(); S.live = null; S.liveText = ""; }
+function done(container, text){
+  Array.from(container.querySelectorAll("button")).forEach(b => b.disabled = true);
+  const d = document.createElement("div"); d.className = "done"; d.textContent = text;
+  container.parentElement.appendChild(d);
+}
+
+/* typing indicator */
+function showTyping(){
+  clearTyping();
+  const d = document.createElement("div");
+  d.className = "commentary"; d.id = "typing"; d.textContent = "Hermes is working…";
+  $("log").appendChild(d); scroll();
+}
+function clearTyping(){ const t = $("typing"); if (t) t.remove(); }
+
+/* ── frames from the gateway ────────────────────────────────────────── */
+function onFrame(f){
+  switch (f.type){
+    case "hello":
+      $("who").textContent = f.username || "";
+      S.chats = f.chats || []; renderChats();
+      if (!S.chatId && S.chats.length) openChat(S.chats[0].id); else if (!S.chatId) newChat();
+      (f.pending_approvals || []).forEach(p => { if (p.chat_id === S.chatId) showApproval(p); });
+      (f.pending_clarifies || []).forEach(p => { if (p.chat_id === S.chatId) append({role:"clarify", ...p}); });
+      break;
+    case "user":
+      clearTyping();
+      if (f.chat_id === S.chatId) append({role:"user", text:f.text, ts:f.ts});
+      refreshChats();
+      break;
+    case "message":
+      clearTyping(); S.typing = false; setStatus("");
+      dropLive();
+      if (f.chat_id === S.chatId) append({role:"assistant", text:f.text, message_id:f.message_id, ts:f.ts});
+      refreshChats();
+      break;
+    case "edit": {
+      /* Two kinds of edit arrive here:
+         - kind "answer": the streaming answer being rewritten in place — update the
+           bubble's text, keep it an ordinary assistant bubble;
+         - kind "progress" (or older frames without a kind): tool-progress chrome the
+           gateway accumulates in ONE bubble — styled as a chip and settled on finalize. */
+      if (f.chat_id && f.chat_id !== S.chatId) break;
+      clearTyping();
+      if (f.kind === "commentary"){
+        /* the "⏳ Working — N min" heartbeat: an interim line the gateway keeps editing */
+        let node = S.nodes[f.message_id];
+        if (!node){
+          node = document.createElement("div"); node.className = "commentary";
+          node.dataset.cid = f.message_id; S.nodes[f.message_id] = node;
+          node.appendChild(metaLine("commentary", f.ts));
+          const t = document.createElement("span"); t.className = "ctext"; node.appendChild(t);
+          $("log").appendChild(node);
+        }
+        const ct = node.querySelector(".ctext"); if (ct) ct.textContent = f.text || "";
+        scroll();
+        break;
+      }
+      const answer = f.kind === "answer";
+      let wrap = S.nodes[f.message_id];
+      if (!wrap && answer){ append({role:"assistant", text:f.text || "", message_id:f.message_id, ts:f.ts}); break; }
+      if (!wrap){
+        wrap = document.createElement("div");
+        wrap.className = "row progress";
+        const b = document.createElement("div");
+        b.className = "bub progress"; wrap.appendChild(b);
+        $("log").appendChild(wrap);
+        S.nodes[f.message_id] = wrap;
+      }
+      const bub = wrap.querySelector(".bub");
+      if (bub) bub.innerHTML = md(f.text || "");
+      if (!answer){
+        wrap.classList.add("progress");
+        if (bub) bub.classList.add("progress");
+        if (f.finalize) wrap.classList.add("settled");
+      }
+      scroll();
+      break;
+    }
+    case "delta":
+      if (f.chat_id !== S.chatId) break;
+      if (!S.live){ S.live = document.createElement("div"); S.live.className = "row assistant";
+        const b = document.createElement("div"); b.className = "bub"; b.id = "live";
+        S.live.appendChild(b); $("log").appendChild(S.live); }
+      $("live").innerHTML = md((S.liveText = (S.liveText || "") + f.text));
+      scroll();
+      break;
+    case "segment_break": S.live = null; S.liveText = ""; break;
+    case "commentary":
+      if (f.chat_id === S.chatId) append({role:"commentary", text:f.text, ts:f.ts, message_id:f.message_id});
+      break;
+    case "tool":
+      if (f.chat_id && f.chat_id !== S.chatId) break;
+      append({role:"tool", name:f.name, preview:f.preview, args:f.args, ts:f.ts});
+      break;
+    case "typing":
+      if (f.chat_id && f.chat_id !== S.chatId) break;
+      S.typing = !!f.on; if (f.on) showTyping(); else clearTyping();
+      break;
+    case "approval":
+      showApproval(f);
+      break;
+    case "clarify":
+      append({role:"clarify", ...f});
+      break;
+    case "clarify_retired": {
+      const idx = S.items.findIndex(i => i.role === "clarify" && i.clarify_id === f.clarify_id);
+      if (idx >= 0){ S.items[idx].retired = true; }
+      break;
+    }
+    case "slash_confirm":
+      append({role:"slash_confirm", ...f});
+      break;
+    case "status": {
+      const el = $("status");
+      const txt = (f.text || "").trim();
+      if (txt){
+        el.textContent = toolWhat(txt); el.classList.remove("hidden");
+        /* Each non-empty status phrase == one tool.started, i.e. one tool call.
+           The strip is transient (cleared on tool.completed), so also drop a
+           persistent chip into the log — otherwise tool calls are invisible
+           except for the split second a tool is running. */
+        if (!f.chat_id || f.chat_id === S.chatId) addTool(txt, f.ts);
+      } else { el.textContent = ""; el.classList.add("hidden"); }
+      break;
+    }
+    case "media":
+      if (f.chat_id === S.chatId) append(normMedia(f, "out"));
+      break;
+    case "user_media":
+      clearTyping();
+      if (f.chat_id === S.chatId) append(normMedia(f, "in"));
+      refreshChats();
+      break;
+    case "resolved":
+      clearTyping();
+      if ((f.kind || "approval") === "approval") retireApproval(f);
+      break;
+    case "error":
+      append({role:"notice", text:"**Bridge error:** " + (f.message || "unknown")});
+      break;
+    case "pong": break;
+  }
+}
+
+/* ── chats ──────────────────────────────────────────────────────────── */
+/* Inline rename editor, shared by the sidebar rows and the header title. It
+   swaps the label for an input in place, so nothing reloads and a cancelled
+   edit leaves the DOM exactly as it was. */
+function inlineEdit(node, initial, onSave){
+  if (!node || !node.parentNode) return;
+  const style = getComputedStyle(node);
+  const inp = document.createElement("input");
+  inp.className = "rename";
+  inp.value = initial || "";
+  inp.maxLength = 80;
+  inp.spellcheck = false;
+  inp.style.font = style.font;
+  inp.style.fontWeight = "500";
+  node.style.display = "none";
+  node.parentNode.insertBefore(inp, node.nextSibling);
+  inp.focus(); inp.select();
+  let settled = false;
+  const close = (save) => {
+    if (settled) return; settled = true;
+    const val = inp.value.trim().replace(/\s+/g, " ");
+    inp.remove(); node.style.display = "";
+    if (save && val && val !== (initial || "")) onSave(val);
+  };
+  inp.onkeydown = (ev) => {
+    ev.stopPropagation();
+    if (ev.key === "Enter"){ ev.preventDefault(); close(true); }
+    else if (ev.key === "Escape"){ ev.preventDefault(); close(false); }
+  };
+  inp.onblur = () => close(true);
+  inp.onclick = (ev) => ev.stopPropagation();
+}
+async function renameChat(chat, node){
+  if (!chat) return;
+  const prev = chat.title || "";
+  inlineEdit(node, prev, async (title) => {
+    chat.title = title;                                  // optimistic: the input is gone, so show it
+    const cur = S.chats.find(k => k.id === chat.id); if (cur) cur.title = title;
+    if (chat.id === S.chatId) $("title").textContent = title;
+    renderChats();
+    try {
+      const r = await api("/api/chats/" + encodeURIComponent(chat.id) + "/rename",
+                          {method:"POST", body: JSON.stringify({title: title})});
+      const saved = (r.chat && r.chat.title) || title;
+      chat.title = saved;
+      const k = S.chats.find(x => x.id === chat.id); if (k) k.title = saved;
+      if (chat.id === S.chatId) $("title").textContent = saved;
+      renderChats();
+    } catch (e){                                          // roll back rather than show a title that did not stick
+      chat.title = prev;
+      const k = S.chats.find(x => x.id === chat.id); if (k) k.title = prev;
+      if (chat.id === S.chatId) $("title").textContent = prev || "Chat";
+      renderChats();
+      append({role:"notice", text:"Rename failed: " + (e.message || "unknown error")});
+    }
+  });
+}
+function renderChats(){
+  if ($("chats").querySelector("input.rename")) return;   // never yank an open rename editor
+  const box = $("chats"); box.innerHTML = "";
+  S.chats.forEach(c => {
+    const el = document.createElement("div");
+    el.className = "chatitem" + (c.id === S.chatId ? " active" : "");
+    const t = document.createElement("span"); t.className = "t"; t.textContent = c.title || c.id;
+    t.title = "Double-click to rename";
+    t.ondblclick = (ev) => { ev.stopPropagation(); renameChat(c, t); };
+    const ed = document.createElement("span"); ed.className = "ed"; ed.textContent = "\u270e";
+    ed.title = "Rename";
+    ed.onclick = (ev) => { ev.stopPropagation(); renameChat(c, t); };
+    const x = document.createElement("span"); x.className = "x"; x.textContent = "×"; x.title = "Delete";
+    x.onclick = async (ev) => {
+      ev.stopPropagation();
+      if (!confirm("Delete this chat from the web UI?")) return;
+      await api("/api/chats/" + encodeURIComponent(c.id) + "/delete", {method:"POST"});
+      S.chats = S.chats.filter(k => k.id !== c.id); renderChats();
+      if (S.chatId === c.id){ S.chatId = null; S.items = []; renderAll();
+        if (S.chats.length) openChat(S.chats[0].id); else newChat(); }
+    };
+    el.appendChild(t); el.appendChild(ed); el.appendChild(x);
+    el.onclick = () => openChat(c.id);
+    box.appendChild(el);
+  });
+}
+async function refreshChats(){
+  try {
+    const r = await api("/api/chats");
+    S.chats = r.chats || []; renderChats();
+    const cur = S.chats.find(c => c.id === S.chatId);
+    if (cur) $("title").textContent = cur.title || "Chat";
+  } catch(e){}
+}
+async function openChat(id){
+  S.chatId = id; S.items = []; S.live = null; S.liveText = ""; S.typing = false; S.nodes = {};
+  clearStaged();                       // never carry staged files into another chat
+  $("side").classList.remove("open");
+  try {
+    const r = await api("/api/chats/" + encodeURIComponent(id) + "/messages");
+    S.items = coalesceToolRows((r.messages || []).map(rowToItem));
+    $("title").textContent = (r.chat && r.chat.title) || "Chat";
+  } catch(e){ S.items = []; }
+  renderAll(); renderChats();
+}
+async function newChat(){
+  try {
+    const r = await api("/api/chats", {method:"POST"});
+    S.chats.unshift(r.chat); S.chatId = r.chat.id; S.items = []; S.live = null;
+    clearStaged();                     // a fresh chat starts with an empty composer strip
+    $("title").textContent = r.chat.title || "New chat";
+    $("side").classList.remove("open"); // the drawer exists to pick a chat — close it on create
+    renderAll(); renderChats(); $("text").focus();
+  } catch(e){}
+}
+async function send(){
+  const el = $("text");
+  const text = el.value.trim();
+  if (!text && !S.staged.length) return;
+  if (!S.chatId) await newChat();
+  if (!S.chatId) return;
+  if (S.staged.length){
+    const list = S.staged.map(s => s.file);
+    clearStaged();
+    el.value = ""; el.style.height = "auto";
+    /* the composer text becomes the caption of this one message — uploads and text
+       leave together, exactly as a drop used to do on its own */
+    await uploadFiles(list, text);
+    if (text) S.lastSent = text;
+    return;
+  }
+  wsSend({type:"send", chat_id:S.chatId, text:text});
+  el.value = ""; el.style.height = "auto";
+  /* no optimistic render: the adapter echoes the message back on the socket,
+     which keeps every open browser (and a reconnect) in sync */
+  S.lastSent = text;
+}
+function steer(){
+  const el = $("text");
+  const text = el.value.trim();
+  if (!text || !S.chatId) return;
+  wsSend({type:"steer", chat_id:S.chatId, text:text});
+  el.value = ""; el.style.height = "auto";
+  append({role:"commentary", text:"steer → " + text});
+}
+
+/* ── staged attachments ─────────────────────────────────────────────────
+   A drop, a paste or the 📎 picker only STAGES files: they appear in a strip above
+   the composer with an × to drop them, and are uploaded as one message (with whatever
+   text sits in the composer as caption) when Send is pressed. Nothing is sent on drop. */
+let _stageSeq = 0;
+function stageFiles(files){
+  const list = Array.from(files || []);
+  if (!list.length) return;
+  for (const f of list)
+    S.staged.push({id: "stg" + (++_stageSeq), file: f,
+                   url: /^image\//.test(f.type || "") ? URL.createObjectURL(f) : ""});
+  renderStaged();
+  $("text").focus();
+}
+function unstage(id){
+  const i = S.staged.findIndex(s => s.id === id);
+  if (i < 0) return;
+  if (S.staged[i].url){ try { URL.revokeObjectURL(S.staged[i].url); } catch(e){} }
+  S.staged.splice(i, 1); renderStaged();
+}
+function clearStaged(){
+  S.staged.forEach(s => { if (s.url){ try { URL.revokeObjectURL(s.url); } catch(e){} } });
+  S.staged = []; renderStaged();
+}
+function renderStaged(){
+  const box = $("staged");
+  box.innerHTML = "";
+  box.classList.toggle("hidden", !S.staged.length);
+  S.staged.forEach(s => {
+    const chip = document.createElement("div"); chip.className = "stage";
+    if (s.url){ const im = document.createElement("img"); im.src = s.url; im.alt = ""; chip.appendChild(im); }
+    const n = document.createElement("span"); n.className = "n";
+    n.textContent = s.file.name; n.title = s.file.name;
+    const sz = document.createElement("span"); sz.className = "s"; sz.textContent = fmtSize(s.file.size);
+    const x = document.createElement("button"); x.type = "button"; x.className = "x";
+    x.textContent = "×"; x.title = "Remove " + s.file.name;
+    x.onclick = () => unstage(s.id);
+    chip.appendChild(n); chip.appendChild(sz); chip.appendChild(x);
+    box.appendChild(chip);
+  });
+}
+
+/* ── attachments ────────────────────────────────────────────────────── */
+function nowTs(){ return Math.floor(Date.now() / 1000); }
+function upChip(text){
+  const d = document.createElement("div"); d.className = "upchip"; d.textContent = text;
+  $("log").appendChild(d); scroll(); return d;
+}
+async function uploadFiles(files, caption){
+  const list = Array.from(files || []);
+  if (!list.length || !S.chatId) return;
+  /* The composer text is the message the files belong to, so it rides on the FIRST
+     upload only — posting it with every file would repeat the text once per attachment. */
+  for (let i = 0; i < list.length; i++){
+    const f = list[i];
+    const cap = i === 0 ? (caption || "") : "";
+    const chip = upChip("uploading " + f.name + " (" + fmtSize(f.size) + ") …");
+    try {
+      const r = await fetch("/api/upload", {
+        method:"POST",
+        headers:{
+          "Content-Type": f.type || "application/octet-stream",
+          "X-File-Name": encodeURIComponent(f.name),
+          "X-Caption": encodeURIComponent(cap),
+          "X-Chat-Id": S.chatId
+        },
+        body: f
+      });
+      let body = {}; try { body = await r.json(); } catch(e){}
+      chip.remove();
+      if (!r.ok) append({role:"notice", ts:nowTs(),
+        text:"**Upload failed:** " + (body.error || ("HTTP " + r.status))});
+    } catch(e){
+      chip.remove();
+      append({role:"notice", ts:nowTs(), text:"**Upload failed:** " + e.message});
+    }
+  }
+}
+/* ── slash-command panel ─────────────────────────────────────────────── */
+let CMDS = [];
+async function openCommands(){
+  $("cmdpanel").classList.remove("hidden");
+  $("cmdsearch").value = ""; $("cmdsearch").focus();
+  if (!CMDS.length){
+    $("cmdlist").innerHTML = '<div class="hint">loading…</div>';
+    try { CMDS = ((await api("/api/commands")).commands) || []; }
+    catch(e){ $("cmdlist").innerHTML = '<div class="hint">could not load commands: ' + esc(e.message) + '</div>'; return; }
+  }
+  renderCommands("");
+}
+function filteredCommands(q){
+  const needle = String(q || "").trim().toLowerCase().replace(/^\//, "");
+  if (!needle) return CMDS.slice();
+  return CMDS.filter(c => (c.name || "").toLowerCase().includes(needle)
+      || (c.description || "").toLowerCase().includes(needle)
+      || (c.aliases || []).some(a => String(a).toLowerCase().includes(needle)));
+}
+function renderCommands(q){
+  const list = $("cmdlist");
+  const rows = filteredCommands(q);
+  list.innerHTML = "";
+  if (!rows.length){ list.innerHTML = '<div class="hint">no matching command</div>'; return; }
+  let lastCat = null, idx = 0;
+  rows.forEach(c => {
+    if (c.category_label && c.category_label !== lastCat){
+      lastCat = c.category_label;
+      const g = document.createElement("div"); g.className = "cmdgroup"; g.textContent = lastCat;
+      list.appendChild(g);
+    }
+    const row = document.createElement("div"); row.className = "cmdrow";
+    if (idx === 0) row.classList.add("sel");
+    const cs = document.createElement("span"); cs.className = "cs";
+    cs.textContent = c.slash + (c.args ? " " + c.args : "");
+    const cd = document.createElement("span"); cd.className = "cd";
+    cd.textContent = c.description || "";
+    if (c.aliases && c.aliases.length) cd.title = "Aliases: " + c.aliases.join(", ");
+    row.appendChild(cs); row.appendChild(cd);
+    row.onclick = () => pickCommand(c);
+    list.appendChild(row); idx++;
+  });
+}
+async function runSlash(text){
+  if (!S.chatId) await newChat();
+  if (!S.chatId) return;
+  wsSend({type:"send", chat_id:S.chatId, text:text});
+  S.lastSent = text;
+}
+function pickCommand(c){
+  $("cmdpanel").classList.add("hidden");
+  const base = "/" + c.name;
+  if (c.needs_args){
+    const el = $("text");
+    el.value = base + " ";
+    el.focus();
+    el.dispatchEvent(new Event("input"));
+    return;
+  }
+  if (c.name === "restart" &&
+      !window.confirm("Restart the Hermes gateway now?\n\nThe webapp reconnects once it is back.")) return;
+  runSlash(base);
+}
+
+/* ── self-update ─────────────────────────────────────────────────────── */
+function setVer(v){ if (v) $("ver").textContent = "v" + v; }
+async function checkUpdate(){
+  try {
+    const u = await api("/api/update");
+    S.update = u; setVer(u.version);
+    const b = $("updbtn");
+    if (u.behind > 0){
+      b.textContent = "Update (" + u.behind + ")";
+      b.title = u.behind + " new commit(s) on " + (u.upstream || u.remote || "upstream");
+      b.classList.remove("hidden");
+    } else {
+      b.classList.add("hidden");
+    }
+  } catch(e){ /* offline or pre-update gateway: keep the header clean */ }
+}
+function updButton(label, cls, fn){
+  const b = document.createElement("button");
+  b.className = "btn" + (cls ? " " + cls : "");
+  b.textContent = label; b.onclick = fn;
+  $("updacts").appendChild(b); return b;
+}
+function updClose(){ $("updmodal").classList.add("hidden"); }
+async function openUpdateDialog(){
+  $("updmodal").classList.remove("hidden");
+  const body = $("updbody"); body.innerHTML = '<p class="hint">checking…</p>'; $("updacts").innerHTML = "";
+  let u;
+  try { u = await api("/api/update"); }
+  catch(e){ body.innerHTML = "<p>" + esc(e.message) + "</p>"; return; }
+  S.update = u; setVer(u.version);
+  renderUpdate(u);
+}
+function renderUpdate(u){
+  const body = $("updbody"); body.innerHTML = ""; $("updacts").innerHTML = "";
+  const p = (t) => { const d = document.createElement("p"); d.textContent = t; body.appendChild(d); return d; };
+  if (u.error){ p(u.error); updButton("Close", "", updClose); return; }
+  p("Installed: v" + (u.version || "?") + "  (" + (u.head || "?") + ", branch " + (u.branch || "?") + ")");
+  if (u.dirty) p("Working tree has local changes — an update will be refused.");
+  if (u.fetch_error){
+    p("Could not reach the remote:");
+    const pre = document.createElement("div"); pre.className = "ulog"; pre.textContent = u.fetch_error; body.appendChild(pre);
+    updButton("Try again", "primary", openUpdateDialog); return;
+  }
+  if (!u.behind){
+    p("Up to date.");
+    updButton("Check again", "", openUpdateDialog); return;
+  }
+  p(u.behind + " new commit" + (u.behind === 1 ? "" : "s") + " on " + (u.upstream || u.remote) + ":");
+  const log = document.createElement("div"); log.className = "ulog";
+  log.textContent = (u.commits || []).map(c => c.sha + "  " + c.date + "  " + c.subject).join("\n");
+  body.appendChild(log);
+  updButton("Update now", "primary", doUpdate);
+  updButton("Close", "", updClose);
+}
+async function doUpdate(){
+  const body = $("updbody"); $("updacts").innerHTML = "";
+  body.innerHTML = '<p class="hint">pulling…</p>';
+  let r;
+  try { r = await api("/api/update", {method:"POST"}); }
+  catch(e){
+    body.innerHTML = "";
+    const d = document.createElement("p"); d.textContent = "Update refused: " + e.message; body.appendChild(d);
+    updButton("Check again", "", openUpdateDialog); return;
+  }
+  body.innerHTML = "";
+  const p = (t) => { const d = document.createElement("p"); d.textContent = t; body.appendChild(d); };
+  if (!r.ok){
+    p("Update refused: " + (r.error || "unknown error"));
+    updButton("Check again", "", openUpdateDialog); return;
+  }
+  if (r.before === r.after){
+    p("Already up to date.");
+    updButton("Close", "", updClose); return;
+  }
+  p("Updated " + r.before + " → " + r.after +
+    (r.version_before !== r.version_after ? "  (v" + (r.version_before || "?") + " → v" + (r.version_after || "?") + ")" : ""));
+  setVer(r.version_after || "");
+  if (r.ui_only){
+    p("Only the interface changed.");
+    updButton("Reload page", "primary", () => location.reload());
+    updButton("Close", "", updClose);
+    return;
+  }
+  const note = document.createElement("div"); note.className = "note";
+  note.textContent = "Backend files changed — restart the gateway to load them. The page reconnects when it is back.";
+  body.appendChild(note);
+  updButton("Restart gateway", "primary", () => { updClose(); runSlash("/restart"); });
+  updButton("Later", "", updClose);
+}
+
+/* ── session ────────────────────────────────────────────────────────── */
+async function boot(){
+  try {
+    const me = await api("/api/me");
+    S.me = me.username; start();
+  } catch(e){ $("login").classList.remove("hidden"); $("shell").classList.add("hidden"); }
+}
+function start(){
+  $("login").classList.add("hidden");
+  $("shell").classList.remove("hidden");
+  $("who").textContent = S.me || "";
+  connect();
+  refreshChats();
+  checkUpdate();
+}
+
+/* ── wiring ─────────────────────────────────────────────────────────── */
+$("loginform").onsubmit = async (ev) => {
+  ev.preventDefault();
+  $("loginerr").textContent = "";
+  try {
+    const r = await api("/api/login", {method:"POST",
+      body: JSON.stringify({username:$("u").value, password:$("p").value})});
+    S.me = r.username; $("p").value = ""; start();
+  } catch(e){ $("loginerr").textContent = e.message; }
+};
+$("out").onclick = async () => { try{ await api("/api/logout", {method:"POST"}); }catch(e){}
+  location.reload(); };
+$("newchat").onclick = () => newChat();
+$("title").onclick = () => {                       // click the header title to rename the open chat
+  const cur = S.chats.find(c => c.id === S.chatId);
+  if (cur) renameChat(cur, $("title"));
+};
+$("menu").onclick = () => $("side").classList.toggle("open");
+$("cmds").onclick = () => openCommands();
+$("cmdcancel").onclick = () => $("cmdpanel").classList.add("hidden");
+$("cmdsearch").addEventListener("input", (ev) => renderCommands(ev.target.value));
+$("cmdsearch").addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter"){
+    ev.preventDefault();
+    const first = filteredCommands(ev.target.value)[0];
+    if (first) pickCommand(first);
+  }
+});
+$("updbtn").onclick = () => openUpdateDialog();
+$("updcancel").onclick = updClose;
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape"){ $("cmdpanel").classList.add("hidden"); updClose(); }
+});
+$("send").onclick = () => send();
+$("steer").onclick = () => steer();
+$("pick").onclick = () => $("file").click();
+$("file").onchange = (ev) => { const f = ev.target.files; ev.target.value = ""; stageFiles(f); };
+(function wireAttach(){
+  const main = $("main"), log = $("log");
+  let depth = 0;
+  /* Files only: a dragged text selection keeps its default behaviour. */
+  const hasFiles = (dt) => !!dt && Array.from(dt.types || []).indexOf("Files") >= 0;
+  document.addEventListener("dragenter", (ev) => {
+    if (!hasFiles(ev.dataTransfer)) return;
+    ev.preventDefault(); depth++;
+    if (main.contains(ev.target)) log.classList.add("dropping");
+  });
+  /* Window-wide so a drop anywhere cannot navigate the tab to the file. */
+  document.addEventListener("dragover", (ev) => {
+    if (hasFiles(ev.dataTransfer)) ev.preventDefault();
+  });
+  document.addEventListener("dragleave", () => {
+    depth = Math.max(0, depth - 1); if (!depth) log.classList.remove("dropping");
+  });
+  document.addEventListener("drop", (ev) => {
+    if (!ev.dataTransfer) return;
+    const files = ev.dataTransfer.files;
+    depth = 0; log.classList.remove("dropping");
+    if (!files || !files.length) return;
+    ev.preventDefault();
+    stageFiles(files);           // staged above the composer, sent with Send
+  });
+  document.addEventListener("paste", (ev) => {
+    const files = (ev.clipboardData && ev.clipboardData.files) || [];
+    if (files.length){ ev.preventDefault(); stageFiles(files); }
+  });
+})();
+$("stopbtn").onclick = () => { if (S.chatId) wsSend({type:"stop", chat_id:S.chatId}); append({role:"commentary", text:"stop requested"}); };
+$("text").addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter" && !ev.shiftKey){ ev.preventDefault(); send(); }
+});
+$("text").addEventListener("input", (ev) => {
+  const el = ev.target; el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight, 220) + "px";
+});
+$("pw").onclick = () => { $("modal").classList.remove("hidden"); $("pwerr").textContent = ""; $("c1").focus(); };
+$("pwcancel").onclick = () => $("modal").classList.add("hidden");
+$("pwsave").onclick = async () => {
+  const err = $("pwerr"); err.textContent = "";
+  if ($("c2").value !== $("c3").value){ err.textContent = "new passwords do not match"; return; }
+  try {
+    await api("/api/password", {method:"POST",
+      body: JSON.stringify({current:$("c1").value, new:$("c2").value})});
+    $("c1").value = $("c2").value = $("c3").value = "";
+    $("modal").classList.add("hidden");
+  } catch(e){ err.textContent = e.message; }
+};
+setInterval(() => wsSend({type:"ping"}), 25000);
+boot();
+</script>
+</body>
+</html>

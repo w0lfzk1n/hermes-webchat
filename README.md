@@ -1,0 +1,274 @@
+# Hermes Web Chat
+
+A self-hosted web frontend for [Hermes Agent](https://hermes-agent.nousresearch.com/docs).
+It ships as a **platform adapter plugin**: Hermes loads it like the bundled Discord or
+Telegram adapters, and it serves a login-protected HTTP/WebSocket chat UI on its own port.
+Drive Hermes from any browser — laptop, tablet, phone — with no client install, no build
+step and no CDN.
+
+![Hermes Web Chat](docs/screenshot.png)
+
+```
+browser  ──HTTP/WS──►  webchat platform adapter (aiohttp, inside hermes-gateway)
+                            │  handle_message(event)
+                            ▼
+                      gateway runner → agent → tools
+                            ▲
+                            └── send() / edit_message() / approvals / clarify / media
+```
+
+## Features
+
+- **One page, zero dependencies** — the whole UI is a single `ui/index.html` (vanilla JS,
+  dark theme, works offline). The server side is `aiohttp`, which Hermes already ships.
+- **Real platform parity** — sessions, streamed answers, interim commentary, tool trace,
+  exec approvals, clarify prompts, slash confirmations, `/steer`, `/stop`, scheduled
+  delivery and background notifications behave like on any other Hermes platform.
+- **Command panel** — a searchable list of every gateway-runnable Hermes slash command
+  from the core registry (`/restart`, `/model`, `/new`, `/status`, …), grouped by
+  category. Click a no-argument command to run it; commands that take arguments are
+  placed in the composer. `/restart` asks for confirmation first.
+- **Built-in self-update** — when the plugin checkout is behind its upstream branch a
+  small **Update** pill appears in the header. It shows the pending changelog, pulls
+  with `git pull --ff-only`, and then either reloads the page (UI-only change) or offers
+  a **Restart gateway** button (backend change).
+- **Attachments both ways, staged never auto-sent** — drag & drop, paste or 📎 only
+  *stage* files above the composer; they are uploaded with Send (composer text is the
+  caption). Files the agent sends back arrive as download links (served by id, never
+  inline base64) and survive a reload.
+- **Approval cards you can trust** — keyed by request id, retired when the gateway
+  settles (timeout, interrupt, another surface), pruned on every reconnect, and never
+  replayed from history as live buttons.
+- **Proactive delivery** — a chat is a delivery target: in-gateway cron pushes live to
+  open tabs, and `hermes send -t webchat:<chat>` works from scripts and systemd units
+  via the plugin's standalone sender.
+- **Small, auditable auth** — scrypt password hash, HMAC-signed session cookie, per-IP
+  login throttling, one-user model. Password rotation invalidates every other session.
+
+## Requirements
+
+- A working [Hermes Agent](https://hermes-agent.nousresearch.com/docs) install with the
+  gateway (`hermes-gateway` service or `hermes gateway run`). The plugin imports the
+  gateway's base adapter, so it must run **inside** the Hermes gateway process.
+- Python from the Hermes virtualenv (it already has `aiohttp`).
+- For the update button: the plugin directory should be a git checkout with an upstream
+  branch (true for both `hermes plugins install` and a cloned repo).
+
+Verified against Hermes **v1.0.4** (`3158e0779ad`, 2026-12-16). Compatibility notes for
+every core change that touched the plugin live in
+[docs/compatibility.md](docs/compatibility.md).
+
+## Install
+
+### A. `hermes plugins install` (recommended)
+
+```bash
+hermes plugins install <owner>/<repo> --enable
+```
+
+Then configure the platform and the one required environment variable:
+
+```bash
+hermes config set platforms.webchat.enabled true
+hermes config set platforms.webchat.host 127.0.0.1     # or 0.0.0.0 / a VPN address
+hermes config set platforms.webchat.port 9120
+
+# inbound events must pass gateway authorization; the HTTP login is the real gate
+grep -q '^WEBCHAT_ALLOW_ALL_USERS=' ~/.hermes/.env || \
+  echo 'WEBCHAT_ALLOW_ALL_USERS=true' >> ~/.hermes/.env
+
+hermes gateway restart        # from a shell outside the gateway
+```
+
+`plugins.enabled` is a real gate: without the entry the plugin is discovered but never
+loaded. `--enable` writes it.
+
+Also switch the platform's tool-progress text lane off so tools show up in the live
+status line instead of as fake assistant bubbles:
+
+```bash
+hermes config set display.platforms.webchat.tool_progress false
+```
+
+### B. Development checkout
+
+```bash
+git clone <repo-url> ~/dev/webchat
+cd ~/dev/webchat
+scripts/install.sh                 # validates, symlinks into ~/.hermes/plugins/webchat, sets config
+```
+
+Or do it by hand:
+
+```bash
+ln -s ~/dev/webchat ~/.hermes/plugins/webchat
+hermes plugins validate ~/dev/webchat     # manifest + register() probe
+hermes plugins doctor webchat             # runtime import check
+hermes plugins enable webchat
+```
+
+### First login
+
+The UI starts with **no credentials** and shows the login card. Create the first
+password from the host (no echo):
+
+```bash
+python ~/dev/webchat/reset-password.py
+# or non-interactively:
+WEBCHAT_NEW_PASSWORD='at-least-8-chars' python ~/dev/webchat/reset-password.py --from-env
+```
+
+The default username is `admin` (override with `--username`). Afterwards the password
+can be changed from the sidebar (**Password**) — that rotates the signing secret too,
+so every other signed-in browser is logged out.
+
+## Configuration
+
+`~/.hermes/config.yaml` — put the platform under the **top-level** `platforms:` key
+(a top-level key wins over `gateway.platforms:`):
+
+```yaml
+platforms:
+  webchat:
+    enabled: true
+    host: 0.0.0.0
+    port: 9120
+    # cookie_secure: false   # set true only when TLS terminates in front (reverse proxy)
+    # max_upload_mb: 25      # per-file cap for browser uploads (also bounded by the
+    #                        # framework's inbound-media limit, whichever is smaller)
+    # max_media_mb: 25       # per-file cap for files the agent sends back
+```
+
+| Key | Default | Meaning |
+|---|---|---|
+| `enabled` | `false` | platform on/off |
+| `host` | `127.0.0.1` | bind address (`0.0.0.0` for LAN + VPN, a VPN IP for VPN only) |
+| `port` | `9120` | listen port |
+| `cookie_secure` | `false` | mark the session cookie `Secure` (only with TLS in front) |
+| `max_upload_mb` | `25` | browser → agent attachment limit |
+| `max_media_mb` | `25` | agent → browser attachment limit |
+
+All plugin state lives under `~/.hermes/webchat/` (owner-only): `auth.json` (hashed
+credential + token secret), `chats.json`, `transcripts/*.jsonl`, `media/`. It is
+independent from the other Hermes surfaces and never written to git.
+
+## Using the UI
+
+| Element | What it does |
+|---|---|
+| **+ New** | new chat (closes the sidebar drawer on narrow screens) |
+| chat title | click to rename; renaming does not reorder the activity-sorted sidebar |
+| **/ Commands** | searchable panel of all gateway-runnable slash commands |
+| **Stop** / **Steer** | stop / steer the running turn |
+| **Password** | rotate password + signing secret (other sessions are signed out) |
+| **Sign out** | clear the session cookie |
+| **Update (N)** | appears when the git checkout is behind upstream |
+| header version | always shown, links to the GitHub repository |
+
+**Attachments.** Drop, paste or pick files — they appear in a strip above the composer
+with a thumbnail, name, size and ×. Nothing is uploaded until **Send**; any text in the
+composer becomes the caption of that message. Staged files are cleared when you switch
+chat or start a new one.
+
+**Approvals & clarify.** Exec approvals render as a card with the command and buttons
+(Approve once / Always / Deny). The card is tied to its request id: clicking a button
+resolves exactly that request, and the card is disabled/removed when the gateway settles
+it elsewhere (timeout, `/approve` on another surface, interrupt).
+
+**Command panel.** The list is built from `hermes_cli.commands.COMMAND_REGISTRY` with
+the same filter the gateway uses (CLI-only commands are excluded unless a config gate
+lifts them), so it only offers commands the gateway will accept. Typing filters by name,
+description or alias; `Enter` runs the first match, `Esc` closes. The gateway still
+applies its own per-platform slash policy when a command is sent.
+
+## Self-update
+
+The **Update** pill calls two small endpoints (both authenticated):
+
+- `GET /api/update` — runs `git fetch`, reports `{version, head, branch, upstream,
+  dirty, behind, ahead, commits[]}`. Read-only.
+- `POST /api/update` — refuses on a dirty working tree, runs `git pull --ff-only`, then
+  reports `{before, after, changed[], version_before, version_after, ui_only,
+  restart_required}`.
+
+After a successful pull the dialog behaves differently depending on what changed:
+
+- only `ui/` changed → **Reload page** (the UI is re-read from disk on mtime);
+- anything else changed → **Restart gateway**, which sends `/restart` through the normal
+  message path. The page reconnects automatically when the gateway is back.
+
+Because adapter code lives in the gateway process, the restart step is what actually
+loads backend changes. The update button is skipped (with an explanation) when the
+plugin directory is not a git checkout.
+
+## Proactive delivery
+
+```bash
+# in-gateway cron: pushed live to every open tab and persisted
+hermes cron create "every 15m" --deliver webchat:<chat-id>
+
+# out-of-process (scripts, systemd, watchers): persisted, shows on next load
+hermes send -t webchat:<chat-id> "watcher: job finished"
+```
+
+- In-gateway cron resolves the live adapter and calls `send()`.
+- Out-of-process delivery uses the plugin's `standalone_sender_fn`: it writes the
+  transcript row and bumps the chat's `updated` (no port, no co-resident gateway).
+- Unknown chat ids are auto-created, so a target does not have to exist beforehand.
+- Bare `webchat` (restart notices, unauthorized-user alerts) needs a home channel:
+  send `/sethome` in the chat that should receive them.
+
+## Security
+
+- This UI grants **full agent control** — terminal, files, whatever the agent's tools can
+  reach. Treat the login as root-equivalent.
+- Traffic is plain HTTP. Run it over a VPN/ZeroTier/Tailscale network or behind a
+  TLS-terminating reverse proxy with `cookie_secure: true`. Never expose it directly to
+  the internet.
+- Bind scope is the strongest network control you have: prefer `127.0.0.1` or a VPN
+  address when you do not need LAN access.
+- 8 failed logins from one IP throttle that IP for 5 minutes. Password rotation and
+  sign-out invalidate tokens by rotating the signing secret.
+- Upload bodies stream to disk under a hard cap; the JSON surface stays capped at 64 KiB.
+- Media is served only with a session cookie and an id validated against
+  `^[0-9a-f]{16}$` (no path traversal).
+- Reporting a vulnerability: see [SECURITY.md](SECURITY.md).
+
+## Development
+
+```bash
+scripts/smoke.sh          # or: python smoke_test.py        (no gateway needed)
+scripts/e2e.sh            # or: python e2e_live_test.py [url] [password]  (needs a live gateway)
+```
+
+- `smoke_test.py` boots the real adapter + real HTTP app against a throwaway
+  `HERMES_HOME` on `127.0.0.1:9121` (override with `WEBCHAT_TEST_PORT`). It covers
+  login/throttling/cookies, chat CRUD and rename, WebSocket handshake, inbound dispatch,
+  attachments, approvals (including the Deny-only default), clarify/slash hooks,
+  commentary/streaming routing, the command list and the update logic (against a
+  throwaway local git remote).
+- `e2e_live_test.py` drives a **real** gateway end to end: login, WS, a prompt that
+  forces a tool call, an approval click, a slash command, then `/stop`.
+- `HERMES_PYTHON` overrides the interpreter used by the scripts, `HERMES_AGENT_PATH`
+  overrides the core path if Hermes is not at `~/.hermes/hermes-agent`.
+
+### Repository layout
+
+| Path | Purpose |
+|---|---|
+| `plugin.yaml` | manifest (`kind: platform`) |
+| `__init__.py` | plugin loader entry (`register()`) |
+| `adapter.py` | `WebChatAdapter` — all gateway integration, frames, approvals, update state |
+| `webapp.py` | HTTP routes + WebSocket (auth-guarded, delegates to the adapter) |
+| `auth.py` | scrypt hashing, HMAC session cookie, login throttling |
+| `store.py` | chat index, JSONL transcripts, attachment store |
+| `ui/index.html` | the entire SPA |
+| `tools/make_icon.py` | regenerate the icon set from a source render |
+| `reset-password.py` | CLI credential set/reset |
+| `smoke_test.py`, `e2e_live_test.py` | test suites |
+| `scripts/` | `install.sh`, `smoke.sh`, `e2e.sh` |
+| `docs/` | [architecture](docs/architecture.md), [compatibility](docs/compatibility.md), [troubleshooting](docs/troubleshooting.md) |
+
+## License
+
+MIT — see [LICENSE](LICENSE).

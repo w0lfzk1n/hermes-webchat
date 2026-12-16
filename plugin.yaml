@@ -1,0 +1,21 @@
+name: webchat
+label: Hermes Web Chat
+kind: platform
+version: 0.5.0
+description: >
+  Self-hosted web frontend for Hermes. A plugin platform adapter that serves its
+  own login-protected HTTP/WebSocket UI on a dedicated port, so Hermes can be
+  driven from a browser (work laptop, no Discord client installed). Renders
+  streamed text, tool calls, exec approvals, clarify prompts and slash
+  confirmations; supports /steer and /stop like any messaging platform.
+  Attachments work both ways (image/file upload into the turn, images and
+  documents back to the browser) and every message carries a
+  yyyy.mm.dd HH:MM:SS timestamp.
+author: w0lfzk1nd
+license: MIT
+homepage: https://github.com/w0lfzk1n/hermes-webchat
+optional_env:
+  - name: WEBCHAT_ALLOW_ALL_USERS
+    description: "Allow the webchat platform's inbound events through gateway authorization (the plugin's own login is the real gate)"
+    password: false
+    category: setting

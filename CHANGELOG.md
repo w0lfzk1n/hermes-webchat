@@ -1,0 +1,45 @@
+# Changelog
+
+## 0.5.0 — 2026-12-16
+
+First public release.
+
+- **Command panel**: searchable list of all gateway-runnable Hermes slash commands
+  (`GET /api/commands` from `hermes_cli.commands.COMMAND_REGISTRY`), grouped by category;
+  click to run, argument-taking commands are placed in the composer, `/restart` confirms
+  first.
+- **Self-update**: header version + **Update** pill when the git checkout is behind
+  upstream (`GET /api/update`), changelog preview, `POST /api/update` fast-forward pull
+  (refuses dirty trees), then **Reload page** for UI-only updates or **Restart gateway**
+  (runs `/restart`) for backend updates.
+- Sidebar buttons renamed to **Password** and **Sign out**.
+- Header always shows the plugin version as a link to the GitHub repository;
+  the composer hint line is no longer truncated.
+- Compatibility with Hermes v1.0.4: commentary via `send(metadata={"_interim_send": True})`,
+  streamed answers via `send(expect_edits=True)` + `edit_message()` (transcript row
+  rewritten in place, `edit kind:"answer"`), heartbeat lines rewritten in place
+  (`edit kind:"commentary"`), removed the dead `stream_events` hooks.
+- Default login username is now `admin`; `make_icon.py` takes the render path as an
+  argument.
+- Install/test scripts (`scripts/install.sh`, `scripts/smoke.sh`, `scripts/e2e.sh`) and
+  English documentation (`README.md`, `docs/`).
+
+## 0.4.x — 2026-11 / 2026-12
+
+- Hermes v1.0.0 compatibility: approval modules moved to `approval.*`, Deny-only cards
+  lifted by the base on render, no FIFO fallback, request-scoped presses.
+- Approval cards: retired on timeout/interrupt via gateway settle observer, pruned on
+  reconnect, legacy transcript rows rendered as notices.
+- Attachments are staged above the composer (drop/paste/pick) and sent with Send; caption
+  goes on the first upload only.
+- New chat closes the sidebar drawer.
+- `POST /` answers 303 → `/` (managed-challenge reload fix); 400/404/405/413/5xx logged
+  with proxy headers.
+- Chat rename (inline edit, `POST /api/chats/{id}/rename`) without reordering.
+- Out-of-process delivery (`standalone_sender_fn`) for `hermes send` and cron.
+- Tool calls grouped per kind into `Tool · <kind>` blobs showing the command/tool used.
+
+## 0.1.0 — 2026-10
+
+- Initial plugin platform adapter: aiohttp HTTP/WebSocket UI with login, chats,
+  transcripts, media both ways, approvals, clarify, slash confirm, `/steer`, `/stop`.

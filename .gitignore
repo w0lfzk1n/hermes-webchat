@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Editor / OS
+.DS_Store
+*.swp
+
+# Runtime state and secrets — never commit these.
+# The live credentials + transcripts live in $HERMES_HOME/webchat/, not here,
+# but ignore them anyway so a stray copy can't be pushed.
+auth.json
+*.jsonl
+transcripts/
+*.log
+
+# Local UI snapshots (pre-edit copies)
+*.bak-*
+
+# Local env overrides
+.env
+*.jsonl.tmp
