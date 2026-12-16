@@ -1318,6 +1318,14 @@ $("title").onclick = () => {                       // click the header title to 
   if (cur) renameChat(cur, $("title"));
 };
 $("menu").onclick = () => $("side").classList.toggle("open");
+/* Mobile/tablet drawer: tapping the chat area (or anything outside the drawer) closes
+   it again. Clicks inside the drawer are left alone — picking a chat closes it itself. */
+document.addEventListener("click", (ev) => {
+  const side = $("side");
+  if (!side.classList.contains("open")) return;
+  if (ev.target && ev.target.closest && ev.target.closest("#side, #menu")) return;
+  side.classList.remove("open");
+});
 $("cmds").onclick = () => openCommands();
 $("cmdcancel").onclick = () => $("cmdpanel").classList.add("hidden");
 $("cmdsearch").addEventListener("input", (ev) => renderCommands(ev.target.value));
