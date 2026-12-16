@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.4 — 2026-12-16
+
+- Composer: **Send**, **Attach (📎)** and **Steer** are one toolbar row under the
+  full-width textbox — Attach + Steer left, Send right-aligned — instead of a vertical
+  stack taller than the input box.
+- README: batched-release and verification policy documented; screenshot refreshed.
+
 ## 0.5.3 — 2026-12-16
 
 - `/restart` now asks for confirmation when typed into the composer, not only when
