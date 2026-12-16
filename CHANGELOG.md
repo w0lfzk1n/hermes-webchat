@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.1 — 2026-12-16
+
+Documentation and release tooling — no runtime behaviour change.
+
+- README: table of contents, a disclaimer stating the project is independent and not
+  affiliated with Hermes, a Compatibility matrix (Hermes v1.0.0–v1.0.4 verified with
+  the smoke suite), a Documentation index and a Contributing section.
+- `dev` branch for integration/testing; `main` is the released line followed by the
+  in-app Update button.
+- GitHub Actions: `release.yml` creates a GitHub release with changelog notes on every
+  `v*` tag push; `ci.yml` compiles the Python sources and checks shell scripts.
+
 ## 0.5.0 — 2026-12-16
 
 First public release.

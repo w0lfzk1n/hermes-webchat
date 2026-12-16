@@ -97,7 +97,7 @@ every core change that touched the plugin live in
 Tested against each Hermes release with the plugin's own smoke suite (130 checks,
 run against the tagged core checkout):
 
-| Hermes Agent | Result with plugin 0.5.0 |
+| Hermes Agent | Result with plugin 0.5.1 |
 |---|---|
 | **v1.0.4** (current) | Verified — smoke 130/130 |
 | v1.0.3 | Verified — smoke 130/130 |
