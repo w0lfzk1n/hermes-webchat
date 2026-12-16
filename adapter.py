@@ -462,9 +462,15 @@ class WebChatAdapter(BasePlatformAdapter):
         self._typing_sent.pop(chat_id, None)
         self._emit({"type": "typing", "chat_id": chat_id, "on": False})
 
-    async def send_image_file(self, chat_id: str, file_path: str, caption: Optional[str] = None,
-                              **kwargs: Any) -> SendResult:
-        return await self._send_local_media(chat_id, file_path, caption)
+    async def send_image_file(self, chat_id: str, image_path: Optional[str] = None,
+                              caption: Optional[str] = None, **kwargs: Any) -> SendResult:
+        # BasePlatformAdapter.send_multiple_images (the MEDIA: path in the gateway) calls
+        # this as send_image_file(chat_id=..., image_path=...). Keep file_path=/positional
+        # working for direct callers.
+        path = image_path or kwargs.get("file_path")
+        if not path:
+            return SendResult(success=False, error="no image path")
+        return await self._send_local_media(chat_id, str(path), caption)
 
     async def send_document(self, chat_id: str, file_path: str, caption: Optional[str] = None,
                             **kwargs: Any) -> SendResult:

@@ -545,6 +545,11 @@ async def main() -> int:
             out_png.write_bytes(png)
             img = await adapter.send_image_file(chat["id"], str(out_png))
             check("outbound image accepted", img.success, str(img.error or ""))
+            # gateway path: a MEDIA: directive goes through BasePlatformAdapter.send_multiple_images,
+            # which calls send_image_file(chat_id=..., image_path=...)
+            batch = await adapter.send_multiple_images(chat["id"], [(out_png.as_uri(), "")])
+            check("gateway-style image delivery (image_path= keyword) works",
+                  batch.success, str(batch.error or ""))
 
             out_frames = []
             for _ in range(6):
@@ -553,9 +558,9 @@ async def main() -> int:
                     frame = json.loads(msg.data)
                     if frame.get("type") == "media":
                         out_frames.append(frame)
-                    if len(out_frames) >= 2:
+                    if len(out_frames) >= 3:
                         break
-            check("outbound media frames reach the browser", len(out_frames) == 2)
+            check("outbound media frames reach the browser", len(out_frames) == 3)
             check("outbound frame carries an id, not inline base64",
                   all((f.get("media") or {}).get("id") and "data" not in f for f in out_frames))
             check("outbound frame carries a timestamp",
@@ -567,7 +572,7 @@ async def main() -> int:
                     check("outbound media served back", r.status == 200 and b"hello from hermes" in body,
                           f"HTTP {r.status} {len(body)} bytes")
             orows = [x for x in adapter.transcripts.read(chat["id"]) if x.get("direction") == "out"]
-            check("outbound media persisted in transcript", len(orows) == 2)
+            check("outbound media persisted in transcript", len(orows) == 3)
             check("outbound caption stored on the media row",
                   any(x.get("text") == "here you go" for x in orows))
 
