@@ -654,9 +654,10 @@ function renderApproval(it){
 }
 function renderClarify(it){
   const box = document.createElement("div"); box.className = "card";
+  if (it.clarify_id) box.dataset.clarify = it.clarify_id;
   const h = document.createElement("h3"); h.textContent = "Question"; box.appendChild(h);
   box.appendChild(metaLine("question", it.ts));
-  const q = document.createElement("div"); q.className = "why"; q.textContent = it.question || ""; box.appendChild(q);
+  const q = document.createElement("div"); q.className = "why"; q.textContent = it.question || it.text || ""; box.appendChild(q);
   const btns = document.createElement("div"); btns.className = "btns";
   (it.choices || []).forEach((c, i) => {
     const b = document.createElement("button"); b.className = "btn"; b.textContent = c;
@@ -744,6 +745,14 @@ function rowToItem(m){
   if (m.role === "media")
     return {role:"media", id:m.media_id || null, name:m.name || "file", mime:m.mime || "",
             size:m.size || 0, caption:m.text || "", ts:m.ts, dir:m.direction || "out"};
+  // Clarify prompts are persisted as the question text only (no clarify_id / choices), so
+  // a reloaded row can never be an answerable card. It used to render as an empty
+  // "Question" box with no text and no buttons while the gateway still waited for an
+  // answer. History shows the prompt as text; a still-pending question arrives live via
+  // hello's pending_clarifies and gets its real card (question + choices).
+  if (m.role === "clarify")
+    return {role:"notice", ts:m.ts,
+            text:"**Question:** " + (String(m.text || "").trim() || "(prompt text not recorded)")};
   // Approvals persisted before cards were retired properly come back as clickable cards
   // with dead buttons on every load; render them as the log entries they are.
   if (m.role === "approval"){
@@ -782,7 +791,10 @@ function onFrame(f){
       S.chats = f.chats || []; renderChats();
       if (!S.chatId && S.chats.length) openChat(S.chats[0].id); else if (!S.chatId) newChat();
       (f.pending_approvals || []).forEach(p => { if (p.chat_id === S.chatId) showApproval(p); });
-      (f.pending_clarifies || []).forEach(p => { if (p.chat_id === S.chatId) append({role:"clarify", ...p}); });
+      (f.pending_clarifies || []).forEach(p => {
+        if (p.chat_id === S.chatId && !(p.clarify_id && S.items.some(i => i.role === "clarify" && i.clarify_id === p.clarify_id)))
+          append({role:"clarify", ...p});
+      });
       break;
     case "user":
       clearTyping();
@@ -862,11 +874,18 @@ function onFrame(f){
       showApproval(f);
       break;
     case "clarify":
-      append({role:"clarify", ...f});
+      if (!(f.clarify_id && S.items.some(i => i.role === "clarify" && i.clarify_id === f.clarify_id)))
+        append({role:"clarify", ...f});
       break;
     case "clarify_retired": {
-      const idx = S.items.findIndex(i => i.role === "clarify" && i.clarify_id === f.clarify_id);
+      const cid = f.clarify_id || "";
+      const idx = S.items.findIndex(i => i.role === "clarify" && i.clarify_id === cid);
       if (idx >= 0){ S.items[idx].retired = true; }
+      const box = cid ? $("log").querySelector('.card[data-clarify="' + CSS.escape(cid) + '"]') : null;
+      if (box){
+        const btns = box.querySelector(".btns");
+        if (btns && btns.querySelector("button:not([disabled])")) done(btns, f.notice || "Question closed");
+      }
       break;
     }
     case "slash_confirm":
