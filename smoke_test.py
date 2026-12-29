@@ -237,8 +237,9 @@ async def main() -> int:
                       str([c["id"] for c in listed[:3]]))
             check("pin does not touch updated",
                   adapter.chats.get(chat["id"])["updated"] == before_pin_updated)
+            from store import ChatStore as _PinStore
             check("pin persisted to chats.json",
-                  ChatStore(tmp / "webchat").get(chat["id"]).get("pinned") is True)
+                  _PinStore(tmp / "webchat").get(chat["id"]).get("pinned") is True)
             async with s.post(f"{BASE}/api/chats/{chat['id']}/pin", json={"pinned": False}) as r:
                 body = await r.json()
                 check("unpin accepted", r.status == 200 and body.get("chat", {}).get("pinned") is False,
