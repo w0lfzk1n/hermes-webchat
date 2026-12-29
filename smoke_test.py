@@ -162,6 +162,13 @@ async def main() -> int:
                 check("/restart is offered with no required argument",
                       "restart" in by and by["restart"].get("slash") == "/restart"
                       and not by["restart"].get("needs_args"), str(by.get("restart")))
+                check("/update is offered with no required argument",
+                      "update" in by and by["update"].get("slash") == "/update"
+                      and not by["update"].get("needs_args"), str(by.get("update")))
+                async with s.get(f"{BASE}/") as _pr:
+                    ui_page = await _pr.text()
+                check("typed /update is confirmed in the UI like /restart",
+                      "function confirmUpdate" in ui_page and r"/^\/update(\s|$)/i" in ui_page)
                 check("an argument-taking command is flagged needs_args",
                       any(c.get("needs_args") and str(c.get("args", "")).startswith("<") for c in cmds))
                 check("every command carries a description and category label",

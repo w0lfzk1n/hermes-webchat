@@ -61,8 +61,9 @@ built-in update flow, packaged as a platform plugin instead of a separate client
 - **Command panel** — a searchable list of every gateway-runnable Hermes slash command
   from the core registry (`/restart`, `/model`, `/new`, `/status`, …), grouped by
   category. Click a no-argument command to run it; commands that take arguments are
-  placed in the composer. `/restart` (clicked or typed in the composer) asks for
-  confirmation first.
+  placed in the composer. `/restart` and `/update` (clicked or typed in the composer)
+  ask for confirmation first: `/update` updates the Hermes harness on the host — not
+  the webapp plugin — and the gateway restarts afterwards.
 - **Built-in self-update** — when the plugin checkout is behind its upstream branch a
   small **Update** pill appears in the header. It shows the pending changelog, pulls
   with `git pull --ff-only`, and then either reloads the page (UI-only change) or offers
@@ -95,7 +96,7 @@ every core change that touched the plugin live in
 
 ## Compatibility
 
-Tested against each Hermes release with the plugin's own smoke suite (150 checks
+Tested against each Hermes release with the plugin's own smoke suite (152 checks
 on current `dev`) run against the tagged core checkout:
 
 | Hermes Agent | Result |

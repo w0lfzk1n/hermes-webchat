@@ -1093,13 +1093,21 @@ async function newChat(){
 function confirmRestart(){
   return window.confirm("Restart the Hermes gateway now?\n\nThe webapp reconnects once it is back.");
 }
+/* Hermes' own /update updates the harness on this host (git pull + deps, may restart
+   the gateway) — not the webapp plugin, which has its own Update button. Confirm
+   before handing it to the gateway. */
+function confirmUpdate(){
+  return window.confirm("Update Hermes Agent (the harness on this host) now?\n\nThis runs Hermes' /update command — it is not the webapp plugin update.\nThe gateway restarts when the update finishes; the webapp reconnects afterwards.");
+}
 async function send(){
   const el = $("text");
   const text = el.value.trim();
   if (!text && !S.staged.length) return;
   /* same guard as the command panel: a typed /restart must not restart the gateway
-     on a single Enter press */
+     on a single Enter press, and /update updates Hermes itself — never fire on a
+     lone Enter press by accident */
   if (/^\/restart(\s|$)/i.test(text) && !confirmRestart()) return;
+  if (/^\/update(\s|$)/i.test(text) && !confirmUpdate()) return;
   if (!S.chatId) await newChat();
   if (!S.chatId) return;
   if (S.staged.length){
@@ -1265,6 +1273,7 @@ function pickCommand(c){
     return;
   }
   if (c.name === "restart" && !confirmRestart()) return;
+  if (c.name === "update" && !confirmUpdate()) return;
   runSlash(base);
 }
 
