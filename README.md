@@ -95,16 +95,16 @@ every core change that touched the plugin live in
 
 ## Compatibility
 
-Tested against each Hermes release with the plugin's own smoke suite (141 checks,
-run against the tagged core checkout):
+Tested against each Hermes release with the plugin's own smoke suite (150 checks
+on current `dev`) run against the tagged core checkout:
 
-| Hermes Agent | Result with plugin 0.5.1 |
+| Hermes Agent | Result |
 |---|---|
-| **v1.0.4** (current) | Verified — smoke 141/141 |
-| v1.0.3 | Verified — smoke 141/141 |
-| v1.0.2 | Verified — smoke 141/141 |
-| v1.0.1 | Verified — smoke 141/141 |
-| v1.0.0 | Verified — smoke 141/141 |
+| **v1.0.4** (current) | Verified — smoke suite green |
+| v1.0.3 | Verified — smoke suite green |
+| v1.0.2 | Verified — smoke suite green |
+| v1.0.1 | Verified — smoke suite green |
+| v1.0.0 | Verified — smoke suite green |
 | v0.23.x and older | Not supported — the approval API moved in v1.0.0; use an older plugin revision |
 
 Every core change handled by the adapter is recorded in
@@ -211,7 +211,8 @@ independent from the other Hermes surfaces and never written to git.
 |---|---|
 | **+ New** | new chat (closes the sidebar drawer on narrow screens) |
 | chat title | click to rename; renaming does not reorder the activity-sorted sidebar |
-| chat ★ / ☆ | pin a chat to the top of the sidebar (pinned chats stay above the rest, in activity order; pinning does not count as activity) |
+| chat ★ / ☆ | pin a chat to the top of the sidebar (pinned chats stay above the rest; pinning does not count as activity) |
+| pinned ▲ / ▼ | move a pinned chat up or down inside the pinned block (order is persisted) |
 | **/ Commands** | searchable panel of all gateway-runnable slash commands |
 | **Stop** / **Steer** | stop / steer the running turn |
 | **Password** | rotate password + signing secret (other sessions are signed out) |

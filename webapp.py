@@ -335,6 +335,7 @@ class WebApp:
         app.router.add_post("/api/chats/{chat_id}/delete", self.handle_delete_chat)
         app.router.add_post("/api/chats/{chat_id}/rename", self.handle_rename_chat)
         app.router.add_post("/api/chats/{chat_id}/pin", self.handle_pin_chat)
+        app.router.add_post("/api/pins/reorder", self.handle_reorder_pins)
         app.router.add_post("/api/upload", self.handle_upload)
         app.router.add_get("/api/media/{media_id}", self.handle_media)
         app.router.add_get("/api/commands", self.handle_commands)
@@ -500,6 +501,21 @@ class WebApp:
             return web.json_response({"error": "chat not found"}, status=404)
         logger.info("webchat: chat %s pinned=%s", chat_id, bool(chat.get("pinned")))
         return web.json_response({"ok": True, "chat": chat})
+
+    async def handle_reorder_pins(self, request: web.Request) -> web.Response:
+        """Set the display order of the pinned chats (all pinned ids, no more, no less)."""
+        if not self._user(request):
+            return web.json_response({"error": "unauthorized"}, status=401)
+        data = await self._body(request)
+        order = data.get("order")
+        if not isinstance(order, list) or not all(isinstance(x, str) for x in order):
+            return web.json_response({"error": "order (list of pinned chat ids) is required"}, status=400)
+        chats = self.handler.chats.set_pin_order(order)
+        if chats is None:
+            return web.json_response(
+                {"error": "order must list every pinned chat exactly once"}, status=400)
+        logger.info("webchat: pinned order updated (%d chats)", len(order))
+        return web.json_response({"ok": True, "chats": chats})
 
     async def handle_upload(self, request: web.Request) -> web.Response:
         """Take one attachment body, cache it, and dispatch it into the agent turn.

@@ -102,6 +102,7 @@ compatibility, but nothing emits them since v1.0.4.)
 | `POST /api/chats/{id}/delete` | yes | delete chat |
 | `POST /api/chats/{id}/rename` | yes | set title (does not bump `updated`) |
 | `POST /api/chats/{id}/pin` | yes | pin/unpin (`{"pinned": bool}`); does not bump `updated` |
+| `POST /api/pins/reorder` | yes | set pinned display order (`{"order": [pinned ids]}`; must be a permutation of the pinned set); does not bump `updated` |
 | `POST /api/upload` | yes | raw file body; metadata in `X-File-Name`, `X-Caption`, `X-Chat-Id` |
 | `GET /api/media/{id}` | yes | attachment bytes (id validated `^[0-9a-f]{16}$`) |
 | `GET /api/commands` | yes | gateway-runnable slash commands (command panel) |
@@ -113,7 +114,7 @@ compatibility, but nothing emits them since v1.0.4.)
 
 ```
 auth.json                 hashed credential + token signing secret (0600)
-chats.json                [{id, title, created, updated, pinned}, …]
+chats.json                [{id, title, created, updated, pinned, pinned_rank}, …]
 transcripts/<id>.jsonl    {role, text, ts, message_id?, …} per line
 media/<id><ext>           attachment bytes (0600)
 ```

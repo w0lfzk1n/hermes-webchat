@@ -96,10 +96,14 @@ class ChatStore:
         return chat
 
     def list(self, limit: int = 60) -> List[Dict[str, Any]]:
-        """Pinned chats first, then by last activity (newest first)."""
-        ordered = sorted(self._chats, key=lambda c: (0 if c.get("pinned") else 1,
-                                                     -(c.get("updated") or 0)))
-        return ordered[:limit]
+        """Pinned chats first (in their manual pinned_rank order), then by last activity."""
+        def key(c: Dict[str, Any]):
+            if c.get("pinned"):
+                rank = c.get("pinned_rank")
+                return (0, rank if isinstance(rank, (int, float)) else 10 ** 12,
+                        -(c.get("updated") or 0))
+            return (1, 0, -(c.get("updated") or 0))
+        return sorted(self._chats, key=key)[:limit]
 
     def rename(self, chat_id: str, title: str) -> None:
         chat = self.get(chat_id)
@@ -120,8 +124,34 @@ class ChatStore:
         flag = bool(pinned)
         if bool(chat.get("pinned")) != flag:
             chat["pinned"] = flag
+            if flag:
+                # A freshly pinned chat goes to the top of the pinned block; the user
+                # can then move it with the ▲/▼ controls (POST /api/pins/reorder).
+                ranks = [c.get("pinned_rank") for c in self._chats
+                         if c.get("pinned") and isinstance(c.get("pinned_rank"), (int, float))]
+                chat["pinned_rank"] = (min(ranks) - 1) if ranks else 0
+            else:
+                chat.pop("pinned_rank", None)
             self._save()
         return chat
+
+    def set_pin_order(self, order: List[str]) -> Optional[List[Dict[str, Any]]]:
+        """Apply an explicit order to all currently pinned chats.
+
+        ``order`` must be a permutation of the pinned ids — a partial or stale list
+        would silently reshuffle (or lose) other pins. Returns the new chat list, or
+        None when the order does not match the pinned set.
+        """
+        if not isinstance(order, list) or not all(isinstance(x, str) for x in order):
+            return None
+        pinned = {c["id"] for c in self._chats if c.get("pinned")}
+        if len(order) != len(set(order)) or set(order) != pinned:
+            return None
+        by_id = {c["id"]: c for c in self._chats}
+        for idx, cid in enumerate(order):
+            by_id[cid]["pinned_rank"] = idx
+        self._save()
+        return self.list()
 
     def set_title(self, chat_id: str, title: str) -> Optional[Dict[str, Any]]:
         """Operator-supplied title. Returns the record, or None if nothing changed.

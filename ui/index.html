@@ -64,6 +64,8 @@
   .chatitem .pin{opacity:.35;color:var(--dim);font-size:12.5px;padding:0 2px;cursor:pointer}
   .chatitem .pin:hover{opacity:1;color:var(--accent)}
   .chatitem .pin.on{opacity:.9;color:var(--accent)}
+  .chatitem .mv{opacity:.4;color:var(--dim);font-size:10px;padding:0 1px;cursor:pointer;line-height:1}
+  .chatitem .mv:hover{opacity:1;color:var(--accent)}
   input.rename{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--accent2);
     border-radius:6px;color:inherit;padding:2px 6px;outline:none}
   #side .foot{padding:10px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
@@ -984,9 +986,18 @@ async function renameChat(chat, node){
   });
 }
 function sortChats(list){
-  /* pinned first, then last activity (newest first) — same order the server returns */
-  return (list || []).slice().sort((a, b) =>
-    (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || ((b.updated || 0) - (a.updated || 0)));
+  /* pinned first in their manual pinned_rank order, then last activity (newest first)
+     — same order the server returns */
+  return (list || []).slice().sort((a, b) => {
+    const ap = a.pinned ? 0 : 1, bp = b.pinned ? 0 : 1;
+    if (ap !== bp) return ap - bp;
+    if (a.pinned) {
+      const ar = typeof a.pinned_rank === "number" ? a.pinned_rank : 1e12;
+      const br = typeof b.pinned_rank === "number" ? b.pinned_rank : 1e12;
+      if (ar !== br) return ar - br;
+    }
+    return (b.updated || 0) - (a.updated || 0);
+  });
 }
 function renderChats(){
   if ($("chats").querySelector("input.rename")) return;   // never yank an open rename editor
@@ -1004,7 +1015,7 @@ function renderChats(){
       try {
         const r = await api("/api/chats/" + encodeURIComponent(c.id) + "/pin",
                             {method:"POST", body: JSON.stringify({pinned: !c.pinned})});
-        if (r && r.chat) Object.assign(c, r.chat);
+        if (r && r.chat){ Object.assign(c, r.chat); if (!r.chat.pinned) delete c.pinned_rank; }
         renderChats();
       } catch(e){}
     };
@@ -1014,6 +1025,28 @@ function renderChats(){
     const ed = document.createElement("span"); ed.className = "ed"; ed.textContent = "\u270e";
     ed.title = "Rename";
     ed.onclick = (ev) => { ev.stopPropagation(); renameChat(c, t); };
+    const moves = [];
+    if (c.pinned){
+      const plist = S.chats.filter(k => k.pinned);
+      const pi = plist.indexOf(c);
+      const mkMove = (dir, glyph, title) => {
+        const m = document.createElement("span"); m.className = "mv"; m.textContent = glyph; m.title = title;
+        m.onclick = async (ev) => {
+          ev.stopPropagation();
+          const order = plist.map(k => k.id);
+          order[pi] = plist[pi + dir].id; order[pi + dir] = c.id;
+          order.forEach((id, i) => { const k = S.chats.find(y => y.id === id); if (k) k.pinned_rank = i; });
+          renderChats();
+          try {
+            const r = await api("/api/pins/reorder", {method:"POST", body: JSON.stringify({order})});
+            if (r && r.chats){ S.chats = r.chats; renderChats(); }
+          } catch(e){ await refreshChats(); }
+        };
+        return m;
+      };
+      if (pi > 0) moves.push(mkMove(-1, "\u25b2", "Move up"));
+      if (pi < plist.length - 1) moves.push(mkMove(1, "\u25bc", "Move down"));
+    }
     const x = document.createElement("span"); x.className = "x"; x.textContent = "×"; x.title = "Delete";
     x.onclick = async (ev) => {
       ev.stopPropagation();
@@ -1023,7 +1056,7 @@ function renderChats(){
       if (S.chatId === c.id){ S.chatId = null; S.items = []; renderAll();
         if (S.chats.length) openChat(S.chats[0].id); else newChat(); }
     };
-    el.appendChild(pin); el.appendChild(t); el.appendChild(ed); el.appendChild(x);
+    el.appendChild(pin); el.appendChild(t); moves.forEach(m => el.appendChild(m)); el.appendChild(ed); el.appendChild(x);
     el.onclick = () => openChat(c.id);
     box.appendChild(el);
   });
