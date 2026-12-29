@@ -334,6 +334,7 @@ class WebApp:
         app.router.add_get("/api/chats/{chat_id}/messages", self.handle_messages)
         app.router.add_post("/api/chats/{chat_id}/delete", self.handle_delete_chat)
         app.router.add_post("/api/chats/{chat_id}/rename", self.handle_rename_chat)
+        app.router.add_post("/api/chats/{chat_id}/pin", self.handle_pin_chat)
         app.router.add_post("/api/upload", self.handle_upload)
         app.router.add_get("/api/media/{media_id}", self.handle_media)
         app.router.add_get("/api/commands", self.handle_commands)
@@ -484,6 +485,20 @@ class WebApp:
         if not chat:
             return web.json_response({"error": "chat not found"}, status=404)
         logger.info("webchat: chat %s renamed to %r", chat_id, chat["title"])
+        return web.json_response({"ok": True, "chat": chat})
+
+    async def handle_pin_chat(self, request: web.Request) -> web.Response:
+        """Pin a chat to the top of the sidebar (or unpin it)."""
+        if not self._user(request):
+            return web.json_response({"error": "unauthorized"}, status=401)
+        chat_id = request.match_info.get("chat_id", "")
+        data = await self._body(request)
+        if "pinned" not in data:
+            return web.json_response({"error": "pinned (true/false) is required"}, status=400)
+        chat = self.handler.chats.set_pinned(chat_id, bool(data.get("pinned")))
+        if not chat:
+            return web.json_response({"error": "chat not found"}, status=404)
+        logger.info("webchat: chat %s pinned=%s", chat_id, bool(chat.get("pinned")))
         return web.json_response({"ok": True, "chat": chat})
 
     async def handle_upload(self, request: web.Request) -> web.Response:

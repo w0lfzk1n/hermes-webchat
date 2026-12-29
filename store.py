@@ -75,6 +75,7 @@ class ChatStore:
             "title": title,
             "created": int(time.time()),
             "updated": int(time.time()),
+            "pinned": False,
         }
         self._chats.append(chat)
         self._save()
@@ -89,13 +90,16 @@ class ChatStore:
         if chat:
             return chat
         chat = {"id": chat_id, "title": "New chat", "created": int(time.time()),
-                "updated": int(time.time())}
+                "updated": int(time.time()), "pinned": False}
         self._chats.append(chat)
         self._save()
         return chat
 
     def list(self, limit: int = 60) -> List[Dict[str, Any]]:
-        return sorted(self._chats, key=lambda c: c.get("updated") or 0, reverse=True)[:limit]
+        """Pinned chats first, then by last activity (newest first)."""
+        ordered = sorted(self._chats, key=lambda c: (0 if c.get("pinned") else 1,
+                                                     -(c.get("updated") or 0)))
+        return ordered[:limit]
 
     def rename(self, chat_id: str, title: str) -> None:
         chat = self.get(chat_id)
@@ -103,6 +107,21 @@ class ChatStore:
             chat["title"] = title[:_MAX_TITLE]
             chat["updated"] = int(time.time())
             self._save()
+
+    def set_pinned(self, chat_id: str, pinned: bool) -> Optional[Dict[str, Any]]:
+        """Pin a chat to the top of the sidebar, or release it.
+
+        ``updated`` stays untouched on purpose: pinning does not mean "just active",
+        and unpinning returns the chat to its real activity position in the list.
+        """
+        chat = self.get(chat_id)
+        if not chat:
+            return None
+        flag = bool(pinned)
+        if bool(chat.get("pinned")) != flag:
+            chat["pinned"] = flag
+            self._save()
+        return chat
 
     def set_title(self, chat_id: str, title: str) -> Optional[Dict[str, Any]]:
         """Operator-supplied title. Returns the record, or None if nothing changed.

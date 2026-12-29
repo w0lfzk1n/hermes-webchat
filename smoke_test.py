@@ -137,6 +137,8 @@ async def main() -> int:
                 check("chats require auth", r.status == 401, str(r.status))
             async with s.post(f"{BASE}/api/chats/anything/rename", json={"title": "x"}) as r:
                 check("rename requires auth", r.status == 401, str(r.status))
+            async with s.post(f"{BASE}/api/chats/anything/pin", json={"pinned": True}) as r:
+                check("pin requires auth", r.status == 401, str(r.status))
             async with s.get(f"{BASE}/api/commands") as r:
                 check("commands require auth", r.status == 401, str(r.status))
             async with s.get(f"{BASE}/api/update") as r:
@@ -220,6 +222,35 @@ async def main() -> int:
                 check("missing title rejected", r.status == 400, str(r.status))
             async with s.post(f"{BASE}/api/chats/deadbeefdeadbeef/rename", json={"title": "nope"}) as r:
                 check("unknown chat rejected", r.status == 404, str(r.status))
+
+            # ── pinning ─────────────────────────────────────────────────
+            # Make the second chat unambiguously newer so order changes are real.
+            adapter.chats.get(ren["id"])["updated"] = adapter.chats.get(chat["id"])["updated"] + 100
+            before_pin_updated = adapter.chats.get(chat["id"])["updated"]
+            async with s.post(f"{BASE}/api/chats/{chat['id']}/pin", json={"pinned": True}) as r:
+                body = await r.json()
+                check("pin accepted", r.status == 200 and body.get("chat", {}).get("pinned") is True,
+                      f"HTTP {r.status} {body}")
+            async with s.get(f"{BASE}/api/chats") as r:
+                listed = (await r.json())["chats"]
+                check("pinned older chat sorts to the top", bool(listed) and listed[0]["id"] == chat["id"],
+                      str([c["id"] for c in listed[:3]]))
+            check("pin does not touch updated",
+                  adapter.chats.get(chat["id"])["updated"] == before_pin_updated)
+            check("pin persisted to chats.json",
+                  ChatStore(tmp / "webchat").get(chat["id"]).get("pinned") is True)
+            async with s.post(f"{BASE}/api/chats/{chat['id']}/pin", json={"pinned": False}) as r:
+                body = await r.json()
+                check("unpin accepted", r.status == 200 and body.get("chat", {}).get("pinned") is False,
+                      f"HTTP {r.status} {body}")
+            async with s.get(f"{BASE}/api/chats") as r:
+                listed = (await r.json())["chats"]
+                check("unpinned chat falls back to activity order", bool(listed) and listed[0]["id"] == ren["id"],
+                      str([c["id"] for c in listed[:3]]))
+            async with s.post(f"{BASE}/api/chats/{chat['id']}/pin", json={}) as r:
+                check("pin without pinned flag rejected", r.status == 400, str(r.status))
+            async with s.post(f"{BASE}/api/chats/deadbeefdeadbeef/pin", json={"pinned": True}) as r:
+                check("pin unknown chat rejected", r.status == 404, str(r.status))
 
             # ── websocket ───────────────────────────────────────────────
             ws = await s.ws_connect(f"{BASE}/api/ws", heartbeat=None)
