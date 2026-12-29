@@ -20,6 +20,8 @@ GET  /api/media/{media_id}    attachment bytes for the UI (both directions)
 GET  /api/commands            gateway-runnable Hermes slash commands (command panel)
 GET  /api/update              is the plugin checkout behind its upstream branch?
 POST /api/update              fast-forward the checkout (refuses a dirty tree)
+GET  /api/hermes/update-check preflight for Hermes' own /update (harness update):
+                              coverage + static API probe of the target version
 GET  /api/ws                  live event socket
 
 Two body-size regimes, deliberately: JSON endpoints keep the tight
@@ -38,6 +40,8 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 from urllib.parse import unquote
+
+from . import preflight as _preflight
 
 from aiohttp import WSMsgType, web
 
@@ -341,6 +345,7 @@ class WebApp:
         app.router.add_get("/api/commands", self.handle_commands)
         app.router.add_get("/api/update", self.handle_update_status)
         app.router.add_post("/api/update", self.handle_update_pull)
+        app.router.add_get("/api/hermes/update-check", self.handle_hermes_update_check)
         app.router.add_get("/api/ws", self.handle_ws)
         return app
 
@@ -566,6 +571,15 @@ class WebApp:
         logger.info("webchat: update check head=%s behind=%s fetch_error=%r",
                     status.get("head"), status.get("behind"), status.get("fetch_error"))
         return web.json_response(status)
+
+    async def handle_hermes_update_check(self, request: web.Request) -> web.Response:
+        """Preflight for Hermes' own /update: webapp coverage + static compat probe."""
+        if not self._user(request):
+            return web.json_response({"error": "unauthorized"}, status=401)
+        result = await asyncio.to_thread(_preflight.run_preflight, _PLUGIN_DIR, None)
+        logger.info("webchat: hermes update preflight status=%s target=%s",
+                    result.get("status"), result.get("target"))
+        return web.json_response(result)
 
     async def handle_update_pull(self, request: web.Request) -> web.Response:
         """Fast-forward the plugin checkout to upstream; a dirty tree is refused."""

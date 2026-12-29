@@ -1094,10 +1094,42 @@ function confirmRestart(){
   return window.confirm("Restart the Hermes gateway now?\n\nThe webapp reconnects once it is back.");
 }
 /* Hermes' own /update updates the harness on this host (git pull + deps, may restart
-   the gateway) — not the webapp plugin, which has its own Update button. Confirm
-   before handing it to the gateway. */
-function confirmUpdate(){
-  return window.confirm("Update Hermes Agent (the harness on this host) now?\n\nThis runs Hermes' /update command — it is not the webapp plugin update.\nThe gateway restarts when the update finishes; the webapp reconnects afterwards.");
+   the gateway) — not the webapp plugin, which has its own Update button.
+   Ask the backend preflight first: does the webapp support the Hermes version that
+   would be installed? Covered (installed plugin or the repo's origin/main) → go
+   ahead; not covered → static API probe of the target source decides: missing APIs
+   → refuse, nothing missing → the user chooses. */
+async function confirmUpdate(){
+  let r;
+  try {
+    r = await api("/api/hermes/update-check");
+  } catch (e) {
+    return window.confirm("Could not run the Hermes update preflight (" + (e.message || e) + ").\n\nUpdate Hermes Agent (the harness on this host) now?\n\nThis is not the webapp plugin update; the gateway restarts afterwards.");
+  }
+  const v = (r.hermes && r.hermes.version) || r.target || "?";
+  const tail = "\n\nThis runs Hermes' /update (the harness on this host — not the webapp plugin). The gateway restarts when it finishes; the webapp reconnects.";
+  switch (r.status){
+    case "up_to_date":
+      window.alert("Hermes Agent is already up to date.");
+      return false;
+    case "covered_local":
+      return window.confirm("Hermes v" + v + " is available. The installed webchat plugin v" + (r.plugin_version || "?") + " verifies this Hermes version." + tail + "\n\nUpdate Hermes now?");
+    case "covered_upstream":
+      return window.confirm("Hermes v" + v + " is available.\n\nYour webchat plugin v" + (r.plugin_version || "?") + " does not cover it yet, but the webapp repo already does (v" + (r.upstream_plugin_version || "?") + " on origin/main)." + tail + "\n\nUpdate Hermes now? Update the webapp afterwards via the header Update button.");
+    case "probe_ok":
+      return window.confirm("Hermes v" + v + " is available.\n\nNo webchat release declares v" + v + " as tested yet, but a static check of the target Hermes source found none of the APIs the webapp depends on missing." + tail + "\n\nUpdate Hermes anyway?");
+    case "blocked": {
+      const miss = ((r.probe && r.probe.missing) || ["unknown incompatibility"]);
+      window.alert("Refusing to update Hermes to v" + v + ".\n\nThe webapp depends on APIs that this Hermes version no longer provides:\n\n\u2022 " + miss.join("\n\u2022 ") + "\n\nUpdate the webapp first, or wait for a compatible webapp release.");
+      return false;
+    }
+    case "probe_error":
+      return window.confirm("Hermes v" + v + " is available.\n\nNo webapp release covers v" + v + " yet and the target Hermes source could not be inspected (" + ((r.probe && r.probe.error) || "error") + ")." + tail + "\n\nUpdate Hermes anyway?");
+    case "check_failed":
+      return window.confirm("Could not check whether Hermes has an update (" + ((r.hermes && r.hermes.error) || "error") + ")." + tail + "\n\nUpdate Hermes now?");
+    default:
+      return window.confirm((r.message || "Hermes update preflight returned an unexpected result.") + tail + "\n\nUpdate Hermes now?");
+  }
 }
 async function send(){
   const el = $("text");
@@ -1107,7 +1139,7 @@ async function send(){
      on a single Enter press, and /update updates Hermes itself — never fire on a
      lone Enter press by accident */
   if (/^\/restart(\s|$)/i.test(text) && !confirmRestart()) return;
-  if (/^\/update(\s|$)/i.test(text) && !confirmUpdate()) return;
+  if (/^\/update(\s|$)/i.test(text) && !(await confirmUpdate())) return;
   if (!S.chatId) await newChat();
   if (!S.chatId) return;
   if (S.staged.length){
@@ -1262,7 +1294,7 @@ async function runSlash(text){
   wsSend({type:"send", chat_id:S.chatId, text:text});
   S.lastSent = text;
 }
-function pickCommand(c){
+async function pickCommand(c){
   $("cmdpanel").classList.add("hidden");
   const base = "/" + c.name;
   if (c.needs_args){
@@ -1273,7 +1305,7 @@ function pickCommand(c){
     return;
   }
   if (c.name === "restart" && !confirmRestart()) return;
-  if (c.name === "update" && !confirmUpdate()) return;
+  if (c.name === "update" && !(await confirmUpdate())) return;
   runSlash(base);
 }
 

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "plugin": "webchat",
+  "hermes": {
+    "minimum": "1.0.0",
+    "verified": [
+      "1.0.0",
+      "1.0.1",
+      "1.0.2",
+      "1.0.3",
+      "1.0.4"
+    ]
+  },
+  "notes": "Hermes Agent versions the webchat plugin has been smoke-tested against. The /update preflight reads this list (local copy and origin/main on GitHub) before a Hermes harness update is allowed; bump it when a new Hermes release is verified."
+}

@@ -8,6 +8,12 @@ checklist.
 **Last verified against:** Hermes **v1.0.4** (`3158e0779ad`, 2026-12-16) —
 `smoke_test.py` green, `hermes plugins validate` + `hermes plugins doctor webchat` pass.
 
+`compatibility.json` holds the machine-readable verified list (`hermes.verified`). The
+webapp `/update` preflight reads it (local checkout and `origin/main`) and, when a newer
+Hermes release is not listed, runs `compat_probe.py` against the target commit's source
+before letting Hermes' own updater run. Update the manifest in the same release that
+verifies a new Hermes version.
+
 ## Core seams used
 
 | Seam | Used for |

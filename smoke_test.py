@@ -141,6 +141,8 @@ async def main() -> int:
                 check("pin requires auth", r.status == 401, str(r.status))
             async with s.post(f"{BASE}/api/pins/reorder", json={"order": []}) as r:
                 check("reorder requires auth", r.status == 401, str(r.status))
+            async with s.get(f"{BASE}/api/hermes/update-check") as r:
+                check("hermes update-check requires auth", r.status == 401, str(r.status))
             async with s.get(f"{BASE}/api/commands") as r:
                 check("commands require auth", r.status == 401, str(r.status))
             async with s.get(f"{BASE}/api/update") as r:
@@ -176,6 +178,70 @@ async def main() -> int:
                           for c in cmds))
                 check("cli-only commands are excluded",
                       all(not c.get("name") == "doctor" for c in cmds), str(sorted(by)[:5]))
+            # ── Hermes /update preflight ────────────────────────────────
+            import compat_probe
+            import preflight as _pf
+            _hroot = Path(sys.modules["gateway"].__file__).resolve().parent.parent
+            _pres = compat_probe.probe_tree(_hroot)
+            check("compat probe passes on the running Hermes tree",
+                  _pres.get("ok") is True, str(_pres.get("missing"))[:200])
+            _empty = tmp / "fake-hermes-empty"; _empty.mkdir(exist_ok=True)
+            _bad = compat_probe.probe_tree(_empty)
+            check("compat probe reports missing APIs on an empty tree",
+                  not _bad.get("ok") and any("gateway.platforms.base" in m for m in _bad.get("missing", [])))
+            _man = _pf.read_manifest(HERE / "compatibility.json")
+            check("compatibility.json declares verified Hermes versions",
+                  bool(_man and _man.get("verified") and _man.get("minimum")))
+            _upd = lambda: {"ok": True, "available": True, "version": "9.9.9", "commit": "a" * 12}
+            _uptodate = lambda: {"ok": True, "available": False}
+            _chkfail = lambda: {"ok": False, "available": False, "error": "boom"}
+            _fp = tmp / "fake-plugin"; _fp.mkdir(exist_ok=True)
+            (_fp / "plugin.yaml").write_text("name: webchat\nversion: 1.2.3\n", encoding="utf-8")
+            (_fp / "compatibility.json").write_text(
+                '{"schema":1,"plugin":"webchat","hermes":{"minimum":"1.0.0","verified":["9.9.9"]}}',
+                encoding="utf-8")
+            _calls = {"probe": 0}
+            def _probe_ok(*_a, **_k):
+                _calls["probe"] += 1
+                return {"ok": True, "missing": []}
+            r1 = _pf.run_preflight(_fp, _hroot, update_check=_upd, upstream_lookup=lambda p: None, probe=_probe_ok)
+            check("preflight: plugin-verified target → covered_local (no probe)",
+                  r1["status"] == "covered_local" and _calls["probe"] == 0, r1["status"])
+            (_fp / "compatibility.json").write_text(
+                '{"schema":1,"plugin":"webchat","hermes":{"minimum":"1.0.0","verified":["1.0.4"]}}',
+                encoding="utf-8")
+            r2 = _pf.run_preflight(_fp, _hroot, update_check=_upd,
+                                   upstream_lookup=lambda p: {"version": "2.0.0", "manifest": {"verified": ["9.9.9"]}},
+                                   probe=_probe_ok)
+            check("preflight: upstream-verified target → covered_upstream",
+                  r2["status"] == "covered_upstream" and r2.get("upstream_plugin_version") == "2.0.0", r2["status"])
+            r3 = _pf.run_preflight(_fp, _hroot, update_check=_upd, upstream_lookup=lambda p: None, probe=_probe_ok)
+            check("preflight: no coverage, probe clean → probe_ok", r3["status"] == "probe_ok", r3["status"])
+            r4 = _pf.run_preflight(_fp, _hroot, update_check=_upd, upstream_lookup=lambda p: None,
+                                   probe=lambda root, sha: {"ok": False,
+                                                            "missing": ["gateway.platforms.base: class X is gone"]})
+            check("preflight: probe finds missing APIs → blocked",
+                  r4["status"] == "blocked" and "gateway.platforms.base" in (r4.get("probe") or {}).get("missing", [""])[0],
+                  r4["status"])
+            r5 = _pf.run_preflight(_fp, _hroot, update_check=_uptodate, upstream_lookup=lambda p: None, probe=_probe_ok)
+            check("preflight: no Hermes update → up_to_date", r5["status"] == "up_to_date", r5["status"])
+            r6 = _pf.run_preflight(_fp, _hroot, update_check=_chkfail, upstream_lookup=lambda p: None, probe=_probe_ok)
+            check("preflight: failed update check → check_failed", r6["status"] == "check_failed", r6["status"])
+            r7 = _pf.run_preflight(_fp, _hroot, update_check=_upd, upstream_lookup=lambda p: None,
+                                   probe=lambda root, sha: {"ok": False, "error": "git archive failed", "missing": []})
+            check("preflight: probe infrastructure error → probe_error", r7["status"] == "probe_error", r7["status"])
+            _wmod = sys.modules["webchat_plugin.webapp"]
+            _orig_pre = _wmod._preflight.run_preflight
+            _wmod._preflight.run_preflight = lambda *a, **k: {
+                "status": "covered_local", "target": "9.9.9", "plugin_version": "1.2.3"}
+            try:
+                async with s.get(f"{BASE}/api/hermes/update-check") as r:
+                    _j = await r.json()
+                    check("hermes update-check endpoint returns the preflight",
+                          r.status == 200 and _j.get("status") == "covered_local", str(_j)[:150])
+            finally:
+                _wmod._preflight.run_preflight = _orig_pre
+
             async with s.get(f"{BASE}/api/me") as r:
                 body = await r.json()
                 check("me() authenticated", r.status == 200 and body.get("username") == USER,

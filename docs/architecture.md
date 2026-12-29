@@ -15,6 +15,9 @@ hooks of `BasePlatformAdapter`.
 | `webapp.py` | HTTP routes + `/api/ws`. Every route except `/api/health` and `/` is auth-guarded. Also houses the pure functions for the command list (`_gateway_commands`) and self-update (`_update_status`, `_update_pull`). |
 | `auth.py` | `AuthStore` — scrypt password hash (`auth.json`, 0600), HMAC-SHA256 signed session cookies (`username\|issued\|nonce.signature`), per-IP failure throttle. |
 | `store.py` | `ChatStore` (`chats.json`), `TranscriptStore` (`transcripts/<chat>.jsonl`), `MediaStore` (`media/<id><ext>`). Atomic writes, 0600 files / 0700 dirs. |
+| `preflight.py` | Preflight for Hermes' own `/update`: `hermes update --check`, local/upstream `compatibility.json` coverage, target-source probe. |
+| `compat_probe.py` | Static AST probe of a Hermes source tree for the API surface the plugin imports/hooks (also a standalone CLI). |
+| `compatibility.json` | Machine-readable list of Hermes versions this plugin release was verified against (`hermes.verified`). |
 | `ui/index.html` | The whole SPA (CSS + JS inline). Re-read from disk when its mtime changes, so UI edits show on reload without a gateway restart. |
 
 ## Startup
@@ -108,6 +111,7 @@ compatibility, but nothing emits them since v1.0.4.)
 | `GET /api/commands` | yes | gateway-runnable slash commands (command panel) |
 | `GET /api/update` | yes | git status vs upstream (read-only fetch) |
 | `POST /api/update` | yes | fast-forward pull; refuses dirty trees |
+| `GET /api/hermes/update-check` | yes | preflight for Hermes' own `/update`: update availability, webapp coverage (local + origin/main), static probe of the target source |
 | `GET /api/ws` | yes | WebSocket |
 
 ## Data on disk (`~/.hermes/webchat/`)

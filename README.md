@@ -96,7 +96,7 @@ every core change that touched the plugin live in
 
 ## Compatibility
 
-Tested against each Hermes release with the plugin's own smoke suite (152 checks
+Tested against each Hermes release with the plugin's own smoke suite (164 checks
 on current `dev`) run against the tagged core checkout:
 
 | Hermes Agent | Result |
@@ -256,6 +256,31 @@ After a successful pull the dialog behaves differently depending on what changed
 Because adapter code lives in the gateway process, the restart step is what actually
 loads backend changes. The update button is skipped (with an explanation) when the
 plugin directory is not a git checkout.
+
+### Preflight for Hermes' own `/update`
+
+`/update` is Hermes' harness updater, not the plugin update above. Before the browser
+hands it to the gateway it calls `GET /api/hermes/update-check`:
+
+1. `hermes update --check` reports whether an update exists and which version/commit
+   it would install; no update → nothing is sent.
+2. `compatibility.json` — first this checkout, then `origin/main` of the plugin repo —
+   is checked for that Hermes version in `hermes.verified`:
+   - listed locally → **covered**, confirm and send `/update`;
+   - listed upstream → **covered by a webapp update**, confirm (update the plugin
+     afterwards via the header Update button).
+3. If no manifest entry covers it, `compat_probe.py` inspects the target Hermes source
+   (pure AST on a `git archive` of the target commit — no checkout, no imports):
+   - every module/class/function/field the webapp depends on is present → **no known
+     breakage**, the user chooses whether to update anyway;
+   - something is missing → **refused**, the missing APIs are listed and nothing is
+     sent.
+
+`compatibility.json` is the machine-readable counterpart of the Compatibility table;
+bump `hermes.verified` when a Hermes release has been smoke-tested. The probe covers
+the import seams (`BasePlatformAdapter`, `MessageEvent`/`MessageType`, approval and
+clarify gateways, `slash_confirm`, `get_hermes_home`) and the `register_platform` /
+`PlatformEntry` contract.
 
 ## Proactive delivery
 
