@@ -90,7 +90,7 @@ built-in update flow, packaged as a platform plugin instead of a separate client
 - For the update button: the plugin directory should be a git checkout with an upstream
   branch (true for both `hermes plugins install` and a cloned repo).
 
-Verified against Hermes **v1.0.4** (`3158e0779ad`, 2026-12-16). Compatibility notes for
+Verified against Hermes **v1.1.2** (`d8778557d325`, 2026-12-29). Compatibility notes for
 every core change that touched the plugin live in
 [docs/compatibility.md](docs/compatibility.md).
 
@@ -101,7 +101,8 @@ on current `dev`) run against the tagged core checkout:
 
 | Hermes Agent | Result |
 |---|---|
-| **v1.0.4** (current) | Verified — smoke suite green |
+| **v1.1.2** (current) | Verified — smoke suite green |
+| v1.0.4 | Verified — smoke suite green |
 | v1.0.3 | Verified — smoke suite green |
 | v1.0.2 | Verified — smoke suite green |
 | v1.0.1 | Verified — smoke suite green |

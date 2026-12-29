@@ -5,8 +5,9 @@ The plugin lives outside the Hermes source tree and only talks to the gateway th
 records every core change that required an adapter change, so the next audit has a
 checklist.
 
-**Last verified against:** Hermes **v1.0.4** (`3158e0779ad`, 2026-12-16) —
-`smoke_test.py` green, `hermes plugins validate` + `hermes plugins doctor webchat` pass.
+**Last verified against:** Hermes **v1.1.2** (`d8778557d325`, 2026-12-29) —
+`smoke_test.py` 164/164, `hermes plugins validate` + `hermes plugins doctor webchat` pass,
+live gateway restarted on v1.1.2 with the plugin loaded.
 
 `compatibility.json` holds the machine-readable verified list (`hermes.verified`). The
 webapp `/update` preflight reads it (local checkout and `origin/main`) and, when a newer
@@ -30,6 +31,31 @@ verifies a new Hermes version.
 falls back to legacy shims, so both layouts work. `hermes plugins validate` flags these
 private imports under its catalog rule — they are the seams the plugin needs; the smoke
 suite is what catches a move.
+
+## Hermes v1.1.2 — no adapter changes required
+
+- `approval/gate.py`: `resolve_gateway_approval_card()` gained optional keyword-only
+  authority arguments (`actor_id`, `admin_ids`, `extra`, `admitted`); the existing
+  three-positional-argument call still resolves as before. `observe_gateway_settle()`
+  and `list_gateway_approvals()` are unchanged.
+- `approval/clarify_gateway.py`: an explicit "Other" tap keeps numeric replies literal
+  (core-side coercion). The clarify frame and `resolve_gateway_clarify()` are unchanged.
+- `approval/slash_confirm.py`: typed-choice / approval-word helpers added; `resolve()`
+  signature intact.
+- `gateway/platforms/base.py`: none of the hooks the plugin overrides changed
+  signature (`send`, `edit_message`, `send_clarify`, `send_slash_confirm`,
+  `_send_exec_approval_prompt`, media senders, `connect`/`disconnect`). `send_video`
+  and `send_voice` already existed in v1.0.4; webchat still has no native video send.
+- `gateway/platforms/event.py`: only additional private `MessageEvent` fields; inbound
+  event construction is unchanged.
+- `gateway/platform_registry.py` / `hermes_cli/plugins_context.py`: new optional fields
+  for the plugin SDK; `register_platform()` accepts the plugin's kwargs as before.
+- New `hermes_sdk` surface is for SDK-based plugins; this platform plugin keeps using
+  `ctx.register_platform` + `PlatformEntry` with no migration needed.
+- Post-update checks: smoke 164/164 against the installed v1.1.2, `hermes plugins
+  validate .` and `hermes plugins doctor webchat` green, gateway log clean since the
+  restart (the `/update` preflight ran live: `probe_ok target=1.1.2`).
+- `compatibility.json` now lists `1.1.2` as verified.
 
 ## Hermes v1.0.4 — `gateway.stream_events` removed
 
